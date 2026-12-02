@@ -65,13 +65,13 @@
 
 | 英语原片 | 时长 | 学习内容 | 片头或原片定位 |
 |---|---:|---|---|
-| `17.mp4` | 6:46 | 着色器编辑器 | Shading |
-| `18.mp4` | 6:08 | UV 展开与编辑 | UV editing |
-| `19.mp4` | 3:14 | 场景灯光 | LIGHT |
-| `20.mp4` | 4:45 | 相机投影贴图 | Projection。00:14 出现定镜头、渲染、覆绘、投影的步骤图 |
-| `21.mp4` | 11:39 | 纹理绘制 | Texture Paint。对照 Blender 和 Photoshop 的绘制工具 |
-| `22.mp4` | 1:20 | 外部编辑器覆绘 | QUICK EDIT。片头标记 Extra Chapters |
-| `23.mp4` | 37:03 | 风景建模与手绘演示 | Demo Modeling and Hand Paint。03:42 山形，22:58 纹理和材质，34:27 彩色风景 |
+| [17.mp4](lessons/17/README.md) | 6:46 | 着色器编辑器 | Shading |
+| [18.mp4](lessons/18/README.md) | 6:08 | UV 展开与编辑 | UV editing |
+| [19.mp4](lessons/19/README.md) | 3:14 | 场景灯光 | LIGHT |
+| [20.mp4](lessons/20/README.md) | 4:45 | 相机投影贴图 | Projection。00:14 出现定镜头、渲染、覆绘、投影的步骤图 |
+| [21.mp4](lessons/21/README.md) | 11:39 | 纹理绘制 | Texture Paint。对照 Blender 和 Photoshop 的绘制工具 |
+| [22.mp4](lessons/22/README.md) | 1:20 | 外部编辑器覆绘 | QUICK EDIT。片头标记 Extra Chapters |
+| [23.mp4](lessons/23/README.md) | 37:03 | 风景建模与手绘演示 | Demo Modeling and Hand Paint。03:42 山形，22:58 纹理和材质，34:27 彩色风景 |
 
 ### 第四章 · 程序化材质与特效
 
