@@ -1,0 +1,62 @@
+[
+  {
+    "asset": "koi",
+    "variant": "opaque",
+    "frames": 8,
+    "dimensions": [
+      160,
+      120
+    ],
+    "mode": "RGB",
+    "bit_depth": 8,
+    "compression_setting": 15,
+    "scene_fps": 24,
+    "alpha_centroid_x": []
+  },
+  {
+    "asset": "koi",
+    "variant": "cutout",
+    "frames": 8,
+    "dimensions": [
+      160,
+      120
+    ],
+    "mode": "RGBA",
+    "bit_depth": 8,
+    "compression_setting": 15,
+    "scene_fps": 24,
+    "alpha_centroid_x": [
+      49.07,
+      56.25,
+      63.46,
+      70.87,
+      78.07,
+      85.27,
+      92.58,
+      99.87
+    ]
+  },
+  {
+    "asset": "moth",
+    "variant": "cutout",
+    "frames": 8,
+    "dimensions": [
+      160,
+      120
+    ],
+    "mode": "RGBA",
+    "bit_depth": 8,
+    "compression_setting": 15,
+    "scene_fps": 24,
+    "alpha_centroid_x": [
+      53.25,
+      60.59,
+      67.84,
+      75.21,
+      82.47,
+      89.6,
+      96.81,
+      104.01
+    ]
+  }
+]
