@@ -125,6 +125,18 @@ def main():
             fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             parser.error("this run directory is already in use")
+        if args.resume:
+            # BlenderLore recreates this empty staging directory on each launch.
+            # An extraction-only run has no staged assets to remove.
+            staged = output / "linked_source"
+            manifest = output / "launch_manifest.json"
+            if staged.is_dir() and manifest.is_file() and not (output / "tutorial_manifest.json").exists():
+                previous = json.loads(manifest.read_text(encoding="utf-8"))
+                inputs = previous.get("b471_inputs", {})
+                if previous.get("extract_only") and inputs and all(env.get(k) == v for k, v in inputs.items()):
+                    if staged.is_symlink() or any(staged.iterdir()):
+                        parser.error("the prior notes-only staging directory contains an unexpected input")
+                    staged.rmdir()
         return subprocess.call(argv, env=env)
 
 

@@ -1,0 +1,121 @@
+{
+  "original_filename": "25.mp4",
+  "original_sha256": "039deeeda2a92a9584c52431d8577bac504e7730894339502208c75c2cf63f01",
+  "fps": 24,
+  "original_astra_frame_review": {
+    "session_id": "01a23795-347b-7d62-ad6d-5aa4ebfb64ec",
+    "turn_id": "01a23795-3506-7703-9e93-d467af384a6f",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "high",
+    "checked_source_commit": "696946b11176730501c09e4e5cd2895f62a0f95e",
+    "frame_inspection_calls": {
+      "overview": "call_4cf7001b78d74d95ba37e2c1cdc0c3ed",
+      "00:24": "call_44fae2ee21444688964c2cb45ba1d0fd",
+      "00:28": "call_afcc59832db24ebc9ea6a7a6e56c690e",
+      "00:35": "call_c2db7ded88864544b09a5fd0087561be",
+      "00:38": "call_0bb6732480504c23a5df01d4fd1ca0b0",
+      "01:04": "call_fffab2785af645009e21880cfec4ce68"
+    }
+  },
+  "revision_reviews": [
+    {
+      "session_id": "01a237d1-4686-74b3-9629-7b46911bc8e7",
+      "turn_id": "01a237d1-4ce3-7e23-9560-f61579206a9f",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "high",
+      "reviewed_note_sha256_lf": "1a5c9ae11cc49320cd7903ad3da58fb30debbb3f82743c15cb6dfa26358319f6",
+      "source_frame_indices": [
+        336,
+        576,
+        672,
+        840,
+        912,
+        1536
+      ],
+      "prompt_sha256": "55cbfe8dc1a2fe2cbdbc15fbbb1b2fe64f842ac1b7c2a5a6ef594fc05cd1aca6",
+      "review_response_sha256_utf8": "089e003d23021301bf2ce8231981e00cf3596345c2ef517a4e376593eece1cf2",
+      "response": "1. **Qualified — opening setup paragraph and `00:00–00:16` row.** At **00:14**, the instructor’s `Shaders_style_2.blend` shows a gallery of sample spheres. `mat_6` is selected in the Outliner, while the Asset Browser previews `leafs`. At **00:24**, the shader breadcrumb identifies object `leaf` and material `leafs`. The supplied fixture inventory lists only `Sphere` (mesh), `Camera`, and `Area` (light), with no materials. **Edit the setup paragraph** to give that inventory explicitly. The title bar verifies the `.blend` filename. The stated `Chapter 4 VFX/Files/` location, the fixture sphere’s UVs and smoothing, and its lighting setup are unverified.\n\n2. **Supported — `00:26–00:41` wiring rows and “Values visible” table.** At **00:28**, the base-color Voronoi is `4D / F1 / Euclidean`, with `W` 0.000 and `Scale` 607.600. Its **`Distance` → `Mix.Color1`** wire crosses the gradient’s **`Color` → `Mix.Color2`** wire. `Mix` has `Fac` 0.850 and feeds `Base Color`. At **00:35 and 00:38**, `Geometry.Normal` and `Noise Texture.Color` enter `Linear Light` at `Color1` and `Color2` respectively, with `Fac` 0.942 and `Clamp` off. Its `Color` feeds the second Voronoi’s `Vector`. That Voronoi is `4D / F1 / Minkowski`, with `W` −0.100, `Scale` 2.300 and `Exponent` 0.500. Its **`Position` → `Principled BSDF.Normal`** connection is readable. The Noise controls show `3D`, scale 4.700, detail 15.000 and distortion 0.000. The 0.500 Noise field is recognizable as roughness from the visible label. The Voronoi’s last field shows `Random…` and 1.000, with the full label clipped. No wiring or numeric correction is needed.\n\n3. **Revise — opening bold sentence, `00:41–00:59` and `00:59–01:09` rows, and “Test on the target.”** Replace the opener with **“Pause at 00:38 to trace the normal branch. At 00:59–01:05, the instructor attributes streaks and roughness at the light–shadow boundary to this blend.”** At **01:04**, the selected sphere is pink-purple and Material Properties shows `Surface` set to the color `Mix`, with `Brightness/Contrast` and a paint texture as inputs. That frame verifies a painted-color preview. No supplied frame shows an isolated normal-branch viewport preview or an enabled/bypassed comparison. Change the `00:41–00:59` instruction to **“Trace the inputs at 00:38, then listen for the explanation at 00:50–00:59.”** Keep the rock trial explicitly proposed. **00:24** shows one selected ramp stop at `Pos` 0.329. Whether moving it changes shadow width independently of apparent mark size remains untested.\n\n4. **Supported — `00:16–00:26` row.** The **00:24** labels and wires resolve the garbled **00:18** cue as **`Principled BSDF` output `BSDF` → `Shader to RGB` input `Shader`**, then **`Shader to RGB` output `Color` → `Color Ramp` input `Fac`**, then **`Color Ramp` output `Color` → `Overlay` input `Color1`**. The note has the correct spellings, sockets and direction. The opacity-mask and `Transparent BSDF` nodes are only partly shown at 00:24. Attribute their downstream `Mix Shader` wiring to the wider graph at **01:04**.",
+      "completion_event": "turn.completed",
+      "usage": {
+        "input_tokens": 37208,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1791,
+        "reasoning_output_tokens": 924
+      }
+    },
+    {
+      "session_id": "01a237d3-93f7-7153-b36e-3e10af77dd26",
+      "turn_id": "01a237d3-9aa1-71c3-9a93-6e3c898af08c",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "high",
+      "reviewed_note_sha256_lf": "2efb4d0e4ca7d36a23f83a1afa966fd1467bfb2e2c388351c954c5d7864b8d04",
+      "source_frame_indices": [
+        336,
+        576,
+        672,
+        840,
+        912,
+        984,
+        1080,
+        1536
+      ],
+      "prompt_sha256": "401ab0347f79eebcb6decb1f1e6d5dfd6aca572bfa0d4625a8ee5c99324672f2",
+      "review_response_sha256_utf8": "6f805347ad9e13c86dec13de78e76f73be1e2505b712f4f8f0379440c3393c1f",
+      "response": "1. **Supported — gallery and replay fixture.** The opening paragraph and the `00:00–00:16` row distinguish the two scenes correctly. At 00:14, Blender’s title bar names `Shaders_style_2.blend`. The Shading workspace shows a gallery of spheres, with `mat_6` selected in the Outliner while the asset preview shows `leafs`. At 00:41, the selected object is `leaf` and its material is `leafs`. The companion inventory establishes the gallery’s `Chapter 4 VFX/Files/` path. The separate fixture inspection confirms `Sphere` (mesh), `Camera` (camera), `Area` (light), and zero materials. No edit needed.\n\n2. **Qualified — both Voronoi branches and their values.** The `00:26–00:41` wiring rows and the “Values visible” table match the frames. At 00:28, the base-color Voronoi reads `4D`, `F1`, `Euclidean`, `W` 0.000, `Scale` 607.600. Its `Distance` feeds `Mix → Color1`, the linear gradient’s `Color` feeds `Color2`, and the mix at 0.850 feeds `Base Color`. At 00:35 and 00:38, `Geometry → Normal` and `Noise Texture → Color` feed `Linear Light` at `Color1` and `Color2`. Its factor is 0.942 with `Clamp` off. Its `Color` feeds the second Voronoi’s `Vector`, and that node’s `Position` feeds the BSDF’s `Normal`. This Voronoi reads `4D`, `F1`, `Minkowski`, `W` −0.100, `Scale` 2.300 and `Exponent` 0.500. The noise settings `3D`, `Scale` 4.700, `Detail` 15.000 and `Distortion` 0.000 are readable. Retain the note’s qualification for the noise field above `Distortion` and the last normal-Voronoi field. Their values, 0.500 and 1.000 respectively, are legible, but their full labels are clipped. No edit needed.\n\n3. **Qualified — boundary roughness, previews and rock test.** The opening callout, the `00:41–00:59` and `00:59–01:09` rows, and “Test on the target” preserve the evidence limits. **At 00:41 (frame 984), `Surface` reads `Geometry | Position`. At 00:45 (frame 1080), it reads `Linear Light`, with `Color1` from `Geometry | Normal` and `Color2` from `Noise Texture`.** The instructor attributes boundary streaks and roughness to the blend at 00:59–01:05. At 01:04, `Surface` reads `Mix` and the sphere shows painted pink-purple color. That preview does not isolate the normal branch’s contribution. The rock trial is correctly presented as a proposed comparison of dark-region coverage with the normal settings fixed. The supplied frames demonstrate neither a rock result nor an independent shadow-width control. No edit needed.\n\n4. **Supported — node names and socket direction.** The `00:16–00:26` row correctly resolves the garbled 00:18 cue from the 00:24 wiring. `Principled BSDF` output `BSDF` feeds `Shader to RGB` input `Shader`. Its `Color` output feeds `Color Ramp` input `Fac`, and the ramp’s `Color` output feeds `Overlay` input `Color1`. The “Lighting ramp” row also correctly records `B-Spline`, selected black stop `Pos` 0.329, and `Overlay` with `Clamp` enabled and `Fac` 0.500. Only the selected stop’s numeric position is shown. No edit needed.",
+      "completion_event": "turn.completed",
+      "usage": {
+        "input_tokens": 41743,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1223,
+        "reasoning_output_tokens": 384
+      }
+    }
+  ],
+  "private_frame_encoding": "OpenCV seek by zero-based frame index. Convert BGR to RGB and encode with Pillow JPEG quality 96.",
+  "source_frames": [
+    {
+      "seconds": 14,
+      "frame": 336,
+      "jpeg_sha256": "c3d3805aab9ad763753346e3989199cc1718a2c4831cc9de4ee3c8c18b0ffc39"
+    },
+    {
+      "seconds": 24,
+      "frame": 576,
+      "jpeg_sha256": "f1d7b7a99384002ecb6633ff7dcaf91c48c36d1c45fe6a4136c8d542e353ee6b"
+    },
+    {
+      "seconds": 28,
+      "frame": 672,
+      "jpeg_sha256": "9bccece20af5e13bdbc57511ba4698300f1cea8e8046e4d7b66aeb7f18bf90c9"
+    },
+    {
+      "seconds": 35,
+      "frame": 840,
+      "jpeg_sha256": "1c0a441d0815d2ed51f0de49e3e593cff514197bf17f53677808d58dfc048b29"
+    },
+    {
+      "seconds": 38,
+      "frame": 912,
+      "jpeg_sha256": "78e30145cdc678ca7ac2795d88bad6faaa2e1486327fdf25c7dfcfed4a22d918"
+    },
+    {
+      "seconds": 41,
+      "frame": 984,
+      "jpeg_sha256": "0c5d05add482fdc9c65ca9e89d51eda40edc6c8d2f37a4bc1ae88f59d5fdc261"
+    },
+    {
+      "seconds": 45,
+      "frame": 1080,
+      "jpeg_sha256": "d3e5f74c87dfdc22e5eccade0e4b22a25825a05f7347a3b7c71721b445c1017a"
+    },
+    {
+      "seconds": 64,
+      "frame": 1536,
+      "jpeg_sha256": "883cf30152e7d2fe04d61fa4d3c3eb857a8e5ed7c6af090c53c75c6c070c2711"
+    }
+  ],
+  "private_asr_sha256": "9ad6e5b556a99efffb2f46781ea61697cd6d88d443647f458457a4a8b9960076",
+  "fixture_sha256": "641ee83212d6e24df750d5805b5d890750ec81fa40f52248b914c7eabe13ca9e"
+}
