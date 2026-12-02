@@ -1,4 +1,11 @@
 {
+  "method": "rough-shadow-boundary",
+  "lessons": [
+    25
+  ],
+  "source_notes": [
+    "https://github.com/XYBuilds/3d-to-2d/blob/064c0f10de6c6d02e19484940e8b287e67302f83/docs/lessons/25/README.md"
+  ],
   "source": {
     "source": "GameRock.blend",
     "object": "Talus",
