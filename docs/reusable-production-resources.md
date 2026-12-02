@@ -1,17 +1,36 @@
-# 怎样从游戏画面找到可复用的课程方法
+# AI 怎样从 Blender 教程学会一种画法，再用到用户的游戏里
 
-建议在现有课程索引里用玩家看得见的问题引路。每个候选方法用一句话写明它会改变什么，再给出可定位的原片段与演示工程。这样，新会话能先选方向，遇到分歧时再核对作者实际做了什么。[课程索引](course-inventory.md) · [研究问题 #5](https://github.com/XYBuilds/3d-to-2d/issues/5)
+用户只需指定已有游戏项目、要改的场景和希望看到的效果。例如，“让远处的补给箱在暗背景里容易辨认，保留箱面上的色块”。AI 负责选课、看原片、验证做法、修改工程和运行游戏。交付物是能从游戏正常入口看到的改动，以及同镜头的改造前后对照。用户看过实际画面后决定是否采用。方法笔记由 AI 在工作中生成，供后续会话复用。[研究问题 #5](https://github.com/XYBuilds/3d-to-2d/issues/5) · [已确认的验收方式](https://github.com/XYBuilds/3d-to-2d/issues/3#issuecomment-7340653830)
 
-## 三个项目怎样让人找到并核查做法
+## 哪些环节有实证
 
-| 项目 | 在项目里能怎样查 | 本课程可借鉴什么 |
+| 研究或实现 | 作者实际做了什么 | 对本项目的意义与边界 |
 |---|---|---|
-| Blender Studio《Sprite Fright》 | 制作课目录收有角色磨损着色一课。制作人 Simon Thommes 在第 50 期日志中把这节课与 Ellie 的着色结果、Eevee 短片列在一起。公开目录可核对条目，完整课程标有订阅要求。[制作课目录](https://studio.blender.org/projects/sprite-fright/394e83f00b4b5c/) · [第 50 期制作日志](https://studio.blender.org/projects/sprite-fright/production-log/167/) | 把能看出效果的一帧或原片时间放在方法旁。AI 和用户能先用画面判断是否值得试，再去读操作。同一方法还能从课名或示例对象找到。 |
-| Epic《Content Examples》 | UE 4.27 的材质目录把每个示例的编号、名字和可见效果列在同一行。打开 `Material_Nodes` 的 `1.4 Roughness`，能看到粗糙度变化怎样影响反射清晰度和高光宽度。[材质示例目录](https://dev.epicgames.com/documentation/en-us/unreal-engine/materials-content-examples?application_version=4.27) · [1.4 Roughness](https://dev.epicgames.com/documentation/unreal-engine/1.4---roughness?application_version=4.27) | 保留课节号，并在索引里写出候选方法各自解决的画面问题。例如道具混在背景里时，先分清是轮廓读不清，还是几种材质看起来一样。 |
-| Godot《2D Lights and Shadows》 | 3.6 教程用截图展示改变剔除方向后哪些边会投影。资产库注明示例版本 `3.5-9e68af3` 和渲染器 `GLES 2`，对应提交中的场景可查 `Casters/ShadowCaster` 下的 `Occluder`。[教程与对照图](https://docs.godotengine.org/en/3.6/tutorials/2d/2d_lights_and_shadows.html) · [示例版本](https://godotengine.org/asset-library/asset/116) · [场景源码](https://github.com/godotengine/godot-demo-projects/blob/9e68af38d9f2712572ee079879d0a752990a36e7/2d/lights_and_shadows/light_shadows.tscn) | 工程入口写到对象、材质或节点。把影响结果的渲染条件和可观察的差异放在一起，新会话才知道该在目标引擎里核对哪一项。 |
+| BlenderLore | 可以输入本地视频及随课的起始 `.blend`。系统把画面、讲解和界面变化整理成步骤，生成并执行 Blender Python，根据渲染检查几何、外观或动作。作者展示了把鳄鱼的行走方法用于鸭子，再配上另一课的虹彩材质。最终资产有专家复核。[作者仓库与示例](https://github.com/FreedomIntelligence/BlenderLore/blob/1080b85faf561ba98fc1ad63238f4e9c00a32b6a/README.md) | 它是本地课程提取与 Blender 复现的具体候选。作者把随课工程复现和单独编辑已有资产设为不同入口。把一种方法接入用户游戏的材质、镜头和运行流程，仍需在目标引擎中实施和验证。本次未在本机运行该工具。[公开实现的入口说明](https://github.com/FreedomIntelligence/BlenderLore/blob/1080b85faf561ba98fc1ad63238f4e9c00a32b6a/skills/blender-pipeline/SKILL.md) |
+| Learning from Online Videos at Inference Time for Computer-Use Agents | 代理检索教程，把相关演示拆成短动作序列，再按执行进度选取片段。在找到相关视频的 211 个 OSWorld 桌面任务上，同一基线的成功率为 46.8%，加入视频演示后为 50.3%，只给转写为 46.7%。[论文表 1](https://openreview.net/attachment?id=YDFQIe6dqI&name=pdf) | 这支持让 AI 回看操作发生前后的画面。实验衡量桌面任务完成率，不能据此估算某个游戏的画风迁移成功率。 |
+| Resource2Skill | 系统将教程、代码和参考作品整理成可检索的文字、代码与图像条目。作者展示了两种 Blender 结果：戒指渲染中主体和灯光清晰，香水瓶实验中代理虽然查了玻璃和布光做法，最终画面却过亮，瓶身难以辨认。[论文与方法](https://arxiv.org/abs/2606.29538v4) · [附录中的两组渲染对照](https://arxiv.org/html/2606.29538v4) | 条目可为新会话保留操作和判断依据。论文中的 Blender 评测使用单张主视图，游戏中的镜头运动、交互和遮挡仍需实际运行检查。 |
 
-## 用第 40 节走一遍
+## 在指定项目上走一遍
 
-1. **从需求选课。** 假设用户说“背景一暗，小道具就看不清，但我想保留表面的色块”。可以在索引现有的“多种材质”一行补上两个入口：“外缘融入背景”指向第 40 节的粗细描边，“不同材质看起来一样”指向第 25 节的材质球。这让会话能解释为什么先试其中一个。[现有索引](course-inventory.md) · [第 40 节方法小样](https://github.com/XYBuilds/3d-to-2d/blob/6c0b74b5b70f8a810f2ca337400598822347d3ef/docs/prototype-outline/method.md)
-2. **把回查入口写到疑问上。** 要看轮廓长什么样，可跳到 B471 根目录原版 `40.mp4` 的 `00:16` 看锅和水壶。要看粗细如何变化，可看 `01:45–02:15` 的法线位移和噪声。要核对壳为何只露出外沿，可打开 B471 下 `配套素材/素材/Chapter 6/3 Outline/outline_demo (2).blend`，查 Suzanne 的几何节点和 `lineart` 材质的背面剔除。时间和对象名取自已有方法小样。新会话需要能访问本地课程目录才可复核。[第 40 节回查记录](https://github.com/XYBuilds/3d-to-2d/blob/6c0b74b5b70f8a810f2ca337400598822347d3ef/docs/prototype-outline/method.md)
-3. **用一次独立检索检验索引。** 下一次试用可只给新会话场景需求、索引入口和本地课程位置，记录它选了哪一节、依据哪个画面或工程设置、还缺什么。上一轮直接发了描边方法卡，已试到 WebGL 实现，尚缺自行检索和实际回查的记录。游戏里的线宽由目标镜头决定，最终沿用同镜头前后对照，由用户判断是否愿意采用。[上轮试用记录](https://github.com/XYBuilds/3d-to-2d/issues/4#issuecomment-7341095189) · [迁移验收约定](https://github.com/XYBuilds/3d-to-2d/issues/3#issuecomment-7340653830)
+以下是建议的试验流程。以补给箱为例，线宽、材质实现和通过与否都由目标游戏的运行结果决定。
+
+1. **先看项目，再找教程。** AI 打开项目，按现有方式运行到补给箱所在场景，记录相机、分辨率、光照和游戏状态，截取原画面。若问题集中在外轮廓，可从课程索引找到第 40 节；若箱体与地面主要是材质相近，则先检查第 25 节的材质示例。索引帮助定位，AI 自行读取原始资料。[本地课程索引](course-inventory.md)
+2. **用原片和演示工程解释效果。** 第 40 节原版 `40.mp4` 的 `00:16` 可观察锅和水壶哪些边变粗、哪些色面保留下来，`01:45–02:15` 可检查沿法线位移及噪声如何改变厚度。AI 打开 B471 下的 `配套素材/素材/Chapter 6/3 Outline/outline_demo (2).blend`，核对 Suzanne 的原网格、翻面外壳与 `lineart` 材质的背面剔除。由此提出可测的判断：增大壳的位移应扩展外缘，物体正中的原色应保留。[已有原片与节点定位记录](https://github.com/XYBuilds/3d-to-2d/blob/6c0b74b5b70f8a810f2ca337400598822347d3ef/docs/prototype-outline/method.md)
+3. **验证从教程推出来的关系。** AI 在临时副本固定镜头，依次关闭描边、启用固定厚度、加入局部粗细变化，渲染同一视角。若物体中央也变黑，回查面的朝向和剔除设置；若相邻零件粘连，降低厚度再观察。记录哪项改动产生了预期差异、哪些条件还没试。这里的对照是下一轮应做的实验。
+4. **让下一次会话能用上学到的东西。** AI 将通过对照的规则写回仓库并从课程索引链接过去。记录解决的画面问题、原片时间、演示工程对象、验证过的操作、适用条件和对照图。把课上观察与本项目调出的参数分开，方便下次按新镜头重测。对照未支持的判断保留为待查。用户无需写笔记、准备方法卡或把上次聊天搬进新会话。
+5. **在目标游戏内实现、观察和修正。** AI 检查补给箱的网格、材质与引擎绘制方式，选择导出壳或在引擎内额外绘制壳，用游戏的实际距离调整线宽。运行原场景，对照外缘、箱面色块和锁扣空隙，并检查拾取交互。若远景线条吞掉锁扣，减小位移或限制局部厚度，再回到同一位置截图。有移动镜头时，再沿同一路径录一段，检查边缘是否闪烁。[描边迁移条件](https://github.com/XYBuilds/3d-to-2d/blob/6c0b74b5b70f8a810f2ca337400598822347d3ef/docs/prototype-outline/method.md)
+6. **交付用户可以采用的结果。** 给出指定游戏的实际改动、运行入口和同镜头前后图；动态效果给同一段游戏过程的对照。简述哪里改变了，哪里仍有可见偏差。是否愿意在这个游戏里采用改后的效果，由用户决定。[验收约定](https://github.com/XYBuilds/3d-to-2d/issues/3#issuecomment-7340653830)
+
+## 如何验证 AI 确实学会并迁移了
+
+已有描边小样验证了链条的后半段：一个新会话收到预先整理的第 40 节方法卡，在原创 WebGL 水闸场景里为存档信标实现了描边并保留交互。该会话没有打开原片或演示工程，场景也由试验创建。自主学习和指定项目交付仍待以下试验。[小样记录与前后图](https://github.com/XYBuilds/3d-to-2d/issues/4#issuecomment-7341095189)
+
+| 下一轮分别检验什么 | 可核查的通过条件 | 怎样记录未通过 |
+|---|---|---|
+| 从原始教程独立学会 | 选一个尚无方法笔记的画面问题。首次会话只获知目标项目、效果与课程位置，自行定位原片，留下可回查的时间、至少一次改变关键操作的渲染对照，以及由此支持的规则。 | 只有摘要、已知方法卡或一次成图，尚无法判断规则是否来自原课或真正起作用。 |
+| 跨会话复用 | 启动没有前文的会话，让它按另一个对象或镜头的需求，从仓库自行找到 AI 上次保存的记录，说明要重新决定的条件，并在目标工程中验证。 | 需要用户指认课节、递交方法卡或口述关键操作，说明这一步仍依赖人工。 |
+| 指定项目的实际交付 | 从用户游戏的正常入口复现改动。前后对照使用同一镜头和场景状态，相关交互仍可用。有偏差时留下具体改法和复拍结果。分别记录工程验证结果和用户是否愿意采用。 | 独立样片、演示工程或无法运行的补丁都只记录为中间成果。用户尚未看过时，审美验收记为待反馈。 |
+
+### 索引可借用的三种线索
+
+AI 维护课程索引时，可以像 Blender Studio 一样链接到效果镜头，像 Epic 的材质示例一样写出参数引起的可见变化，像 Godot 的灯光示例一样指向可检查的场景对象。这些线索供 AI 快速回到原始证据。[Sprite Fright 制作日志](https://studio.blender.org/projects/sprite-fright/production-log/167/) · [Epic 粗糙度示例](https://dev.epicgames.com/documentation/unreal-engine/1.4---roughness?application_version=4.27) · [Godot 场景源码](https://github.com/godotengine/godot-demo-projects/blob/9e68af38d9f2712572ee079879d0a752990a36e7/2d/lights_and_shadows/light_shadows.tscn)
