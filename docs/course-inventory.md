@@ -99,13 +99,15 @@
 
 ### 第六章 · 几何节点
 
+[按制作目标查找节点、输入和演示工程（英文）](lessons/geometry-nodes.md)。第 38 节结尾展示程序化眼睛，主要操作是按索引和高度选择几何、为刺猬制作尖刺和材质。
+
 | 英语原片 | 时长 | 学习内容 | 片头或原片定位 |
 |---|---:|---|---|
-| `38.mp4` | 12:30 | 几何节点入门 | Geometry nodes Intro |
-| `39.mp4` | 10:17 | 曲线转网格 | Curve to Mesh。沿曲线生成几何和分布实例 |
-| `40.mp4` | 4:23 | 自定义描边 | Custom Outline。00:16 锅与水壶外缘，01:45–02:15 沿法线位移与噪声 |
-| `41.mp4` | 7:13 | 几何节点散布与粒子 | Particles。00:14 已切入草地散布，与第 30 节分别学习 |
-| `42.mp4` | 6:51 | 燃烧消散 | Burn。以纸片烧蚀、消失为例 |
+| [38.mp4](lessons/38/README.md) | 12:30 | 几何节点入门 | Geometry nodes Intro |
+| [39.mp4](lessons/39/README.md) | 10:17 | 曲线转网格 | Curve to Mesh。沿曲线生成几何和分布实例 |
+| [40.mp4](lessons/40/README.md) | 4:23 | 自定义描边 | Custom Outline。00:16 锅与水壶外缘，01:45–02:15 沿法线位移与噪声 |
+| [41.mp4](lessons/41/README.md) | 7:13 | 几何节点散布与粒子 | Particles。00:14 已切入草地散布，与第 30 节分别学习 |
+| [42.mp4](lessons/42/README.md) | 6:51 | 燃烧消散 | Burn。以纸片烧蚀、消失为例 |
 
 ### 第七章 · 渲染与后期
 
@@ -134,10 +136,10 @@
 | 34 | `Chapter 5 Grease Pencil/2 Brush/brushes4_3.blend`<br>`Chapter 5 Grease Pencil/2 Brush/brushes5_0_1.blend` | 两份均有 `GP_BRUSH_01` 等材质。第五章与第三章的同名文件大小、对象与材质清单不同，回查时保留所在章节。两份第五章笔刷的版本差异未验证。 |
 | 35 | `Chapter 5 Grease Pencil/3 GP_Animation/stikman.blend` | 含多个 GPencil 对象、笔画动作及相机动作。 |
 | 36、37 | `Chapter 5 Grease Pencil/4 GP_TO_MESH/GP_Mesh.blend` | 第 36 节 01:12、11:10 和第 37 节 01:10、26:40、44:40 的窗口标题均为 `GP_Mesh.blend`。配套工程含植物树干、花苞节点组和笔刷材质。第 37 节重新演示制作过程。两节录像与配套文件是否为同一保存版本仍待核实。 |
-| 38 | `Chapter 6/1_Intro/Procedural_eyes.blend` | 目录注明 Intro，内有几何节点、球体和动画数据。 |
+| 38 | `Chapter 6/1_Intro/Procedural_eyes.blend` | 第 38 节 12:07 标题栏显示此文件名，12:26 展示带眼睛的刺猬。工程内 Cube.001 的节点组通过同一选区控制位移和材质。 |
 | 39 | `Chapter 6/2 Curve_toMesh/Curve_to_mesh.blend`<br>`Chapter 6/2 Curve_toMesh/Curve_to_mesh_demo_压制.mp4` | 工程内有 Bézier 曲线、树叶和 `Lians_1` 等节点组。约 8 秒的配套短片从花草间穿过，供对照效果；主课约 10:17，含节点操作。 |
 | 40 | `Chapter 6/3 Outline/outline_demo (2).blend` | 含 Suzanne、`lineart` 材质与几何节点组。 |
-| 41 | `Chapter 6/4 Particles/Scatering.blend` | 含 `Grass`、`Flowers`、`Leaves Rotation` 和 `WIND` 节点组。 |
+| 38、41 | `Chapter 6/4 Particles/Scatering.blend` | 第 38 节 00:45 与第 41 节 06:45 的标题栏显示同一路径。前者展示网格数据，后者讲解草地散布。配套工程含 `Grass`、`Flowers` 和 `WIND` 节点组。确切保存版本待核实。 |
 | 42 | `Chapter 6/5 Burn/paper_burn_final_demo.blend` | 含几何节点、位移节点组与动画动作，所在目录和文件名与纸片烧蚀演示对应。 |
 
 第二章、第七章未见对应的独立工程目录。第 13 节的车辆建模、第 23 节的手绘风景均有完整编号视频，专属源工程未确认。可用视频内操作和画面回查。
