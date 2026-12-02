@@ -1,0 +1,17 @@
+{
+  "recorded_at": "2026-12-02T13:16:37.346371+00:00",
+  "inputs": {
+    "room-s": {
+      "start.blend": "641ee83212d6e24df750d5805b5d890750ec81fa40f52248b914c7eabe13ca9e",
+      "target.png": "9b063975e1f9b086141fb2770ff816c02baefa55bd8bff86c726fe9f9f70d832"
+    },
+    "room-v": {
+      "lesson.mp4": "039deeeda2a92a9584c52431d8577bac504e7730894339502208c75c2cf63f01",
+      "start.blend": "641ee83212d6e24df750d5805b5d890750ec81fa40f52248b914c7eabe13ca9e",
+      "target.png": "9b063975e1f9b086141fb2770ff816c02baefa55bd8bff86c726fe9f9f70d832"
+    }
+  },
+  "pipeline_commit": "1080b85faf561ba98fc1ad63238f4e9c00a32b6a",
+  "budget": "gpt-5.6-sol, initial 30 min / room, at most two generation attempts; default pipeline internal call limits",
+  "review_sha256": "04d7db4b2ecfaa16c6b0292c37dedd195d9841873c09de619246a2956829651e"
+}

@@ -1,0 +1,12 @@
+{
+  "reference_path": "D:\\material-trial-20261202\\room-v\\first\\final_reference.png",
+  "valid": true,
+  "use_in_prompt": true,
+  "priority": "auxiliary_only",
+  "conflict_policy": "tutorial_and_steps_win",
+  "reasons": [],
+  "ui_keyword_hits": 0,
+  "reference_ocr_ui_hits": 0,
+  "reference_ocr_hard_ui_hits": 0,
+  "reference_ocr_excerpt": ""
+}
