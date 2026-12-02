@@ -13,11 +13,14 @@ actual = dict(camera=scene.camera.name, frame_range=[scene.frame_start, scene.fr
               format=render.image_settings.file_format, channels=render.image_settings.color_mode,
               bit_depth=int(render.image_settings.color_depth), compression_percent=render.image_settings.compression,
               transparent_film=render.film_transparent, output_pattern=render.filepath.replace(chr(92), "/"),
+              scene_view=scene.view_settings.view_transform,
+              output_color_mode=render.image_settings.color_management,
+              output_view=render.image_settings.view_settings.view_transform,
               external_assets=bpy.utils.blend_paths(absolute=False, packed=False))
 expected = dict(camera="Sprite camera", frame_range=[1, 8, 1], base_resolution=[320, 240],
                 scale_percent=75, pixel_aspect=[1, 1], fps=24, format="PNG", channels="RGBA",
                 bit_depth=8, compression_percent=15, transparent_film=True, output_pattern="//moth-####",
-                external_assets=[])
+                scene_view="Standard", output_color_mode="OVERRIDE", output_view="Raw", external_assets=[])
 if actual != expected:
     raise ValueError(f"Saved settings differ from the artist's final choices: {actual}")
 for n in (1, 4, 8):
