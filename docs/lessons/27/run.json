@@ -1,0 +1,181 @@
+{
+  "source": {
+    "id": "27",
+    "url": "",
+    "title": "B471 English original, lesson 27",
+    "duration_seconds": 296.45,
+    "sha256": "a66a25636c96d4c902011268b4ac3d523e8ff4147dda8e2c14165b8953d4f561"
+  },
+  "original_filename": "27.mp4",
+  "upstream_revision": "1080b85faf561ba98fc1ad63238f4e9c00a32b6a",
+  "extraction_instruction": "Write directly in English from the original B471 English narration and visible frames. Produce every ledger, draft and learner note in English, without a Chinese intermediate. Preserve legible Blender node and socket labels verbatim, including spaces and case. Distinguish observed demonstration values, choices that require the user, and controls still to test on another asset. When a label or value cannot be read, identify the uncertainty. Describe prerequisites even if a private demonstration project is unavailable; the deliverable is a study note about the original, and reproduction may require additional user inputs.",
+  "instruction_sha256_utf8": "023ca79e6c350ce4e9359ba8ee1f4a31797f8a4b3c15dec2222a10ca5b4967f0",
+  "speech_status": "ok",
+  "speech_note": "",
+  "accepted_speech_segments": 56,
+  "first_accepted_start_s": 0.0,
+  "last_accepted_end_s": 287.42,
+  "tutorial_sha256": "56b17c049547f35b33d154245df652c1e468a90f7ba7a9c1aac42e197890fdc4",
+  "steps_sha256": "5c1bd3bef9b29625f05de5b6802e59f36c2f4760ba9d96fab7753b7802870a71",
+  "asr": {
+    "language": "en",
+    "task": "transcribe",
+    "model": "Systran/faster-whisper-small.en",
+    "model_revision": "d1d751a5f8271d482d14ca55d9e2deeebbae577f",
+    "model_sha256": "62b2a45b05ee59acb4a5341b33ee35e041395d378d418a18acfe4c9e768ee37a",
+    "asr_version": "1.2.1",
+    "device": "cuda",
+    "compute_type": "int8_float16",
+    "beam_size": 5,
+    "vad_filter": true,
+    "duration_sec": 296.449,
+    "created_utc": "2026-12-02T16:40:40.191034+00:00"
+  },
+  "asr_sha256": "85867e8cb2ae1319e0bb5c74009d51c172f698a1079de5e15916a273b9737b89",
+  "speech_segment_count": 56,
+  "profile": "balanced",
+  "extract_only": true,
+  "counts": {
+    "steps": 19,
+    "images": 20
+  },
+  "usage": {
+    "calls": 6,
+    "prompt_tokens": 2076648,
+    "completion_tokens": 56178,
+    "total_tokens": 2132826,
+    "reported_calls": 6,
+    "response_model": "codex-cli:gpt-6.2-sol",
+    "finish_reason": "stop",
+    "call_budget": 16,
+    "cache_hits": 0
+  },
+  "turns": [
+    {
+      "stage": "outline-0",
+      "process_id": 187552,
+      "thread_id": "01a23809-0f48-75d3-bd8e-0cda4a2a1fff",
+      "model_argv": [
+        "-m",
+        "gpt-6.2-sol",
+        "-c",
+        "model_reasoning_effort=\"high\""
+      ],
+      "attached_images": 2,
+      "prompt_sha256": "ec8d10b2e939d44fc02daa0b6f898bcde4c2eea6646581c18fac5ae18f7b3b76",
+      "usage": {
+        "input_tokens": 33867,
+        "cached_input_tokens": 22912,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4605,
+        "reasoning_output_tokens": 1389
+      },
+      "exit": 0
+    },
+    {
+      "stage": "review-0",
+      "process_id": 193664,
+      "thread_id": "01a2380a-9bdf-7b20-8a03-28ccc68d03be",
+      "model_argv": [
+        "-m",
+        "gpt-6.2-sol",
+        "-c",
+        "model_reasoning_effort=\"high\""
+      ],
+      "attached_images": 24,
+      "prompt_sha256": "3cec35f5c9ff0538143e059d2733288ecf9cbbab359d1d22fe990d3f71040e1b",
+      "usage": {
+        "input_tokens": 1198716,
+        "cached_input_tokens": 1081856,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 12137,
+        "reasoning_output_tokens": 3588
+      },
+      "exit": 0
+    },
+    {
+      "stage": "outline-1",
+      "process_id": 217464,
+      "thread_id": "01a2380e-fd4c-7db3-8656-0dca99c59acd",
+      "model_argv": [
+        "-m",
+        "gpt-6.2-sol",
+        "-c",
+        "model_reasoning_effort=\"high\""
+      ],
+      "attached_images": 2,
+      "prompt_sha256": "46c2d8b28a470403380d269afabd44c259b639a13a0119ae2a1e6e30d3b30a11",
+      "usage": {
+        "input_tokens": 34139,
+        "cached_input_tokens": 22912,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5246,
+        "reasoning_output_tokens": 1142
+      },
+      "exit": 0
+    },
+    {
+      "stage": "review-1",
+      "process_id": 200676,
+      "thread_id": "01a23810-d8b7-7112-bc5e-fe5e653f4159",
+      "model_argv": [
+        "-m",
+        "gpt-6.2-sol",
+        "-c",
+        "model_reasoning_effort=\"high\""
+      ],
+      "attached_images": 22,
+      "prompt_sha256": "8b1e82cc748c456352c343c7a9f6f9f850e724c6467ba749c62ce78805c68296",
+      "usage": {
+        "input_tokens": 728919,
+        "cached_input_tokens": 595584,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 8048,
+        "reasoning_output_tokens": 1298
+      },
+      "exit": 0
+    },
+    {
+      "stage": "document",
+      "process_id": 211104,
+      "thread_id": "01a23813-ddb9-73f1-a6f4-c896dd7eaff8",
+      "model_argv": [
+        "-m",
+        "gpt-6.2-sol",
+        "-c",
+        "model_reasoning_effort=\"high\""
+      ],
+      "attached_images": 1,
+      "prompt_sha256": "26427c2e2e2e3fe9f816a5c738a69dfcabd1d363362f657ae9113de7049d74f3",
+      "usage": {
+        "input_tokens": 45190,
+        "cached_input_tokens": 22912,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 14510,
+        "reasoning_output_tokens": 1253
+      },
+      "exit": 0
+    },
+    {
+      "stage": "rubric",
+      "process_id": 200212,
+      "thread_id": "01a23818-72f8-74f0-9046-5bd827d7125f",
+      "model_argv": [
+        "-m",
+        "gpt-6.2-sol",
+        "-c",
+        "model_reasoning_effort=\"high\""
+      ],
+      "attached_images": 1,
+      "prompt_sha256": "accac24952705ef5562f6cf36cf6f1bcb9abc01658c98e1082bc69918ab8e177",
+      "usage": {
+        "input_tokens": 35817,
+        "cached_input_tokens": 22912,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 11632,
+        "reasoning_output_tokens": 4447
+      },
+      "exit": 0
+    }
+  ]
+}
