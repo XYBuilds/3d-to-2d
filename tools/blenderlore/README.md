@@ -2,6 +2,8 @@
 
 This project uses the visual extraction workflow in [BlenderLore](https://github.com/FreedomIntelligence/BlenderLore/tree/1080b85faf561ba98fc1ad63238f4e9c00a32b6a). The project patch passes `-m gpt-6.2-sol -c model_reasoning_effort="high"` to the Codex processes for tutorial extraction, replay code generation and visual review. Each turn stores its process arguments, exit status, thread ID, prompt and reported usage in the private run directory. These records identify the requested CLI configuration. The provider does not attest to its internal runtime configuration in the usage event.
 
+The patch modifies upstream extraction, prompt rendering, replay transport and recovery for B471. Its upstream portions are distributed under the [BlenderLore Apache 2.0 license](LICENSE-BlenderLore.txt).
+
 ## Prepare the checkout
 
 Use Python 3.11 or newer, Git, an authenticated Codex CLI, FFmpeg and FFprobe on PATH. Full replay also needs Blender. Clone a dedicated checkout and install its Python requirements in your chosen project environment. From this repository:

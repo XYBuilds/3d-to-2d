@@ -181,7 +181,25 @@ def main():
         else None,
         "tutorial_sha256": manifest["tutorial_sha256"],
         "steps_sha256": manifest["steps_sha256"],
-        "asr": {k: v for k, v in speech.items() if k != "segments"},
+        "asr": {
+            key: speech[key]
+            for key in (
+                "language",
+                "task",
+                "model",
+                "model_revision",
+                "model_sha256",
+                "asr_version",
+                "device",
+                "compute_type",
+                "beam_size",
+                "vad_filter",
+                "duration_sec",
+                "created_utc",
+                "asr_end_times_clipped_to_source_duration",
+            )
+            if key in speech
+        },
         "asr_sha256": digest(args.transcript),
         "speech_segment_count": len(speech["segments"]),
         "profile": manifest["profile"],
