@@ -20,6 +20,6 @@ A visual request starts a material interview. Execution requires values chosen b
 
 ## Continue the interview
 
-Run `inspect` again after a reply. It shows the values already accepted and the remaining IDs. Ask only the outstanding questions; preserve the original IDs. If a natural-language reply could not be parsed, echo the intended choices using the supported reply syntax and ask the artist to submit those lines. Keep edits, temporary plans, previews, renders and exports outside the interview. Until all missing IDs are resolved, the adapter cannot apply the material. Do not implement a parallel path around it.
+Run `inspect` again after a reply. Ask for the outstanding IDs it reports. A free-form correction clears previous approvals. Clarify the intended change and ask the artist to reconfirm the displayed choices. For a destination containing spaces or punctuation, use a JSON-quoted path such as `确认 P73="art/rock studies"`. Keep edits, temporary plans, previews, renders and exports outside the interview. Until all missing IDs are resolved, the adapter cannot apply the material. Do not implement a parallel path around it.
 
 When every ID is approved, follow [the execution instructions](execute.md). Report the user's final values and inspect the editable and rendered results.

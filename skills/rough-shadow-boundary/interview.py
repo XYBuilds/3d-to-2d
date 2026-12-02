@@ -88,6 +88,44 @@ def current_rollout():
     return None
 
 
+def read_choices(message, rows, by_id, accepted):
+    clauses = [c.strip() for c in re.split(r"[\n；;]", message) if c.strip()]
+    for clause in clauses:
+        match = re.fullmatch(r"(?:确认|Confirm)\s+(P\d+)(?:\s*[-–至]\s*(P\d+))?(?:\s*=\s*(.+))?", clause, re.I)
+        if not match:
+            return False
+        start, end, replacement = match.groups()
+        start, end = start.upper(), (end or start).upper()
+        if start not in by_id or end not in by_id or (replacement and start != end):
+            return False
+        first, last = int(start[1:]), int(end[1:])
+        if first > last:
+            return False
+        for row in rows[first - 1:last]:
+            identifier = row["id"]
+            value = accepted.get(identifier, row["value"])
+            if replacement is not None:
+                if row["key"] == "destination":
+                    value = replacement.strip()
+                    if not re.fullmatch(r"[\w./\\-]+", value):
+                        try:
+                            value = json.loads(value)
+                        except ValueError:
+                            return False
+                        if not isinstance(value, str):
+                            return False
+                elif row["key"] is not None:
+                    try:
+                        value = float(replacement)
+                    except ValueError:
+                        return False
+                elif replacement != str(row["value"]):
+                    return False
+            if value is not None:
+                accepted[identifier] = value
+    return bool(clauses)
+
+
 def accepted_values(offer, rows):
     """Recognize displayed offers and explicit approval lines, only after an assistant final reply."""
     try:
@@ -99,6 +137,7 @@ def accepted_values(offer, rows):
         return {}, "Current persistent Codex CLI session inaccessible"
     accepted = {}
     offered = False
+    clarification = False
     by_id = {row["id"]:row for row in rows}
     with stream:
         for line in stream:
@@ -114,38 +153,22 @@ def accepted_values(offer, rows):
             role = payload.get("role")
             if role == "assistant" and payload.get("phase") == "final_answer":
                 reply = "\n".join(p.get("text","") for p in payload["content"] if p.get("type") == "output_text")
-                if offer in reply and all(row["id"] in reply for row in rows):
+                codes = set(re.findall(r"(?<![A-Za-z0-9_-])ROCK-[a-f0-9]{16}(?![A-Za-z0-9_-])", reply))
+                if codes and codes != {offer}:
+                    offered = False
+                    clarification = False
+                    accepted.clear()
+                elif codes and by_id.keys() <= set(re.findall(r"(?<![A-Za-z0-9_])P[0-9]+(?![A-Za-z0-9_])", reply)):
                     offered = True
+                    clarification = False
                     accepted.clear()
                 continue
             if role != "user" or not offered:
                 continue
             message = "\n".join(p.get("text","") for p in payload["content"] if p.get("type") == "input_text")
-            for raw in re.split(r"[\n；;]", message):
-                # A whole user-authored line, not quoted chat text, examples or a tool's command output.
-                match = re.fullmatch(r"(?:确认|Confirm)\s+(P\d+)(?:\s*[-–至]\s*(P\d+))?(?:\s*=\s*(.+?))?\s*",raw.strip(),re.I)
-                if not match:
-                    continue
-                start, end, replacement = match.groups()
-                start,end = start.upper(), (end or start).upper()
-                if start not in by_id or end not in by_id or start>end or (replacement and start!=end):
-                    continue
-                for id_, row in by_id.items():
-                    if start <= id_ <= end:
-                        value = accepted.get(id_,row["value"])
-                        if replacement is not None:
-                            if row["key"] == "destination":
-                                value = replacement.strip()
-                            elif row["key"] is not None:
-                                try:
-                                    value = float(replacement)
-                                except ValueError:
-                                    value = None
-                            else:
-                                # A change to a retained value requires a fresh compatible project/offer.
-                                value = row["value"] if replacement == str(row["value"]) else None
-                        if value is None:
-                            accepted.pop(id_,None)
-                        else:
-                            accepted[id_] = value
+            clarification = not read_choices(message, rows, by_id, accepted)
+            if clarification:
+                accepted.clear()
+    if clarification:
+        return {}, "Clarify the correction and ask the artist to confirm the choices again"
     return accepted, "Read current Codex CLI user replies" if offered else "Waiting for the first complete offer"

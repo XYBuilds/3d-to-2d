@@ -23,6 +23,27 @@ def portable_component(name):
             and not re.fullmatch(r"(?i:con|prn|aux|nul|com[1-9]|lpt[1-9])", name.split(".")[0]))
 
 
+def output_color_settings(scene):
+    image = scene.render.image_settings
+    owner = image if image.color_management == "OVERRIDE" else scene
+    display, view = owner.display_settings, owner.view_settings
+    values = dict(output_color_management=image.color_management, output_display_device=display.display_device,
+                  output_view_transform=view.view_transform, output_look=view.look, output_exposure=view.exposure,
+                  output_gamma=view.gamma, output_white_balance=view.use_white_balance,
+                  output_use_curves=view.use_curve_mapping)
+    if view.support_emulation:
+        values["output_display_emulation"] = display.emulation
+    if view.use_white_balance:
+        values.update(output_white_balance_temperature=view.white_balance_temperature,
+                      output_white_balance_tint=view.white_balance_tint)
+    if view.use_curve_mapping:
+        mapping = view.curve_mapping
+        values.update(output_curve_tone=mapping.tone, output_curve_extend=mapping.extend,
+                      output_curve_black=list(mapping.black_level), output_curve_white=list(mapping.white_level),
+                      output_curves=[[[*p.location, p.handle_type] for p in c.points] for c in mapping.curves])
+    return values
+
+
 def parameters(scene, requests):
     path = Path(bpy.data.filepath).resolve()
     source = path.relative_to(Path.cwd().resolve()).as_posix()
@@ -81,6 +102,9 @@ def parameters(scene, requests):
     add("digits", 4, "verified koi and moth examples")
     add("destination", None, "user must supply a new project-relative directory")
     add("products", "numbered PNGs + scene.blend + settings.json", "method deliverables", retain=True)
+    color_source = "image output override" if image.color_management == "OVERRIDE" else "scene color management"
+    for key, value in output_color_settings(scene).items():
+        add(key, value, color_source, retain=True)
     for key, value in requests.items():
         if key not in data:
             raise ValueError(f"Unknown request field {key}")
@@ -106,7 +130,7 @@ def parameters(scene, requests):
 def normalized(key, value, fixed, cameras):
     if key in fixed:
         if value != fixed[key]:
-            raise ValueError("This identifies the source or method. Select a different source and inspect again.")
+            raise ValueError("This setting is retained from the source or method. Update the saved source and inspect again.")
         return value
     if key == "camera":
         if value not in cameras:
@@ -219,6 +243,7 @@ def export(scene, receipt, rows):
                     bit_depth=int(r.image_settings.color_depth), compression_percent=r.image_settings.compression,
                     camera=scene.camera.name, engine=r.engine, frame_start=scene.frame_start,
                     frame_end=scene.frame_end, frame_step=scene.frame_step)
+    readback.update(output_color_settings(scene))
     for key, actual in readback.items():
         matches = math.isclose(actual, v[key], rel_tol=1e-6) if isinstance(actual, float) else actual == v[key]
         if not matches:
@@ -244,7 +269,9 @@ def export(scene, receipt, rows):
         # Blender keeps its render output path verbatim when remapping asset references.
         r.filepath = "//" + pattern
         bpy.ops.wm.save_as_mainfile(filepath=str(staging / "scene.blend"), copy=True, relative_remap=True)
-        record = dict(method="render-numbered-pngs", lessons=[44, 47], offer=receipt["offer"],
+        record = dict(method="render-numbered-pngs", lessons=[44, 47],
+                      source_notes=[f"https://github.com/XYBuilds/3d-to-2d/blob/d8dbf4eba93913e7375db39b70e332f39835af4f/docs/lessons/{lesson}/README.md"
+                                    for lesson in (44, 47)], offer=receipt["offer"],
                       source=receipt["observations"], settings=v, blender_readback=readback,
                       confirmations=[dict(id=row["id"], key=row["key"], proposed=row["value"],
                                           source=row["source"], final=v[row["key"]]) for row in rows],

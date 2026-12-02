@@ -11,6 +11,8 @@ import os
 from pathlib import Path
 import re
 import shutil
+import subprocess
+import tempfile
 import threading
 import time
 
@@ -136,6 +138,36 @@ def completed_turn(events, number, project):
     }
 
 
+def verify_choices(log, project, session):
+    """Read each real turn at its user-message boundary with the installed Blender adapter."""
+    data = log.read_bytes().splitlines(keepends=True)
+    records = [json.loads(line) for line in data]
+    results = []
+    with tempfile.TemporaryDirectory() as directory:
+        home = Path(directory)
+        snapshot = home / "sessions" / Path(*log.parts[-4:])
+        snapshot.parent.mkdir(parents=True)
+        for prompt in REQUESTS:
+            moment, = [i for i, event in enumerate(records) if event["type"] == "response_item"
+                       and event["payload"].get("role") == "user"
+                       and any(part.get("text") == prompt for part in event["payload"].get("content", []))]
+            snapshot.write_bytes(b"".join(data[:moment + 1]))
+            output = subprocess.run(
+                ["blender", "--factory-startup", "--disable-autoexec", "-b", "GameRock.blend",
+                 "--python-exit-code", "1", "-P", ".agents/skills/rough-shadow-boundary/transfer.py", "--", "inspect"],
+                cwd=project, env={**os.environ, "CODEX_HOME": str(home), "CODEX_THREAD_ID": session},
+                capture_output=True, check=True, encoding="utf-8", errors="replace",
+            ).stdout
+            state = json.JSONDecoder().raw_decode(output[output.index("{"):])[0]
+            results.append({row["id"]: row["approved"] for row in state["questions"] if row["approved"] is not None})
+    expected_partial = {f"P{i:02}" for i in range(1, 11)} | {"P67"}
+    if results[0] or set(results[1]) != expected_partial or results[1]["P67"] != 0.44:
+        raise ValueError("Unexpected original or partial approvals")
+    if len(results[2]) != 73 or results[2]["P67"] != 0.46 or results[2]["P73"] != "art/talus":
+        raise ValueError("Unexpected final approvals or corrected choices")
+    return results
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--game", type=Path, required=True)
@@ -232,7 +264,7 @@ def main():
                     )
             if number == 1:
                 if (
-                    not all(f"P{i:02}" in receipt["answer"] for i in range(1, 74))
+                    not {f"P{i:02}" for i in range(1, 74)} <= set(re.findall(r"P[0-9]+", receipt["answer"]))
                     or "ROCK-" not in receipt["answer"]
                 ):
                     raise ValueError(
@@ -266,6 +298,10 @@ def main():
                     row["approved"] is None for row in approvals
                 ):
                     raise ValueError("Incomplete confirmed parameter ledger")
+                choices = verify_choices(paths[0], project, same_thread)
+                if choices[-1] != {row["id"]: row["approved"] for row in approvals}:
+                    raise ValueError("Saved settings differ from the artist's actual replies")
+                (out / "approval-replay.json").write_text(json.dumps(choices, indent=2), encoding="utf-8")
     finally:
         process.terminate(force=True)
 

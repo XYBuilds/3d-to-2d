@@ -12,7 +12,7 @@ Use an animated, saved Blender shot with a renderable camera, resolved scene ass
 | Playback handoff | Lesson 47, 00:11–00:38, sets the canvas and 24 fps, then imports 0001–0400 as one strip. Numbered PNGs carry individual pictures. Set the consuming player's frame rate. For a source step above one, the manifest gives a sampled playback rate of source fps divided by step to preserve elapsed source time. |
 | Transfer to two assets | The 8-frame koi and moth scenes both render at 320 × 240 scaled to 50%. Eight RGB koi frames and sixteen RGBA koi/moth frames were decoded at 160 × 120. Each cutout frame has transparent and opaque pixels, a complete silhouette and a subject moving in filename order. |
 
-[Lesson 44 source note](https://github.com/XYBuilds/3d-to-2d/blob/codex/spec-8/docs/lessons/44/README.md) · [Lesson 47 source note](https://github.com/XYBuilds/3d-to-2d/blob/codex/spec-8/docs/lessons/47/README.md) · [Independent examples and measurements](examples/README.md)
+[Lesson 44 source note](https://github.com/XYBuilds/3d-to-2d/blob/d8dbf4eba93913e7375db39b70e332f39835af4f/docs/lessons/44/README.md) · [Lesson 47 source note](https://github.com/XYBuilds/3d-to-2d/blob/d8dbf4eba93913e7375db39b70e332f39835af4f/docs/lessons/47/README.md) · [Independent examples and measurements](examples/README.md)
 
 ## Run and inspect the pass
 

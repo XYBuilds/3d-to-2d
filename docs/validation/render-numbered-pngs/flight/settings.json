@@ -4,9 +4,13 @@
     44,
     47
   ],
-  "offer": "PNG-d21e8a4cf9350c5f",
+  "source_notes": [
+    "https://github.com/XYBuilds/3d-to-2d/blob/d8dbf4eba93913e7375db39b70e332f39835af4f/docs/lessons/44/README.md",
+    "https://github.com/XYBuilds/3d-to-2d/blob/d8dbf4eba93913e7375db39b70e332f39835af4f/docs/lessons/47/README.md"
+  ],
+  "offer": "PNG-bd05f88749489a5f",
   "source": {
-    "source_sha256": "3d0287b5121b394ef0f1e8b5ae6747398fe6b84d1c4b9c90e108344f03910e57",
+    "source_sha256": "36f6317daf2bb56b75f3db6f37e921121675dea31026afbb332f137c546bb65e",
     "cameras": [
       "Sprite camera"
     ],
@@ -54,7 +58,15 @@
     "prefix": "moth-",
     "digits": 4,
     "destination": "art/flight",
-    "products": "numbered PNGs + scene.blend + settings.json"
+    "products": "numbered PNGs + scene.blend + settings.json",
+    "output_color_management": "OVERRIDE",
+    "output_display_device": "sRGB",
+    "output_view_transform": "Raw",
+    "output_look": "None",
+    "output_exposure": 0.0,
+    "output_gamma": 1.0,
+    "output_white_balance": false,
+    "output_use_curves": false
   },
   "blender_readback": {
     "width": 320,
@@ -72,7 +84,15 @@
     "engine": "CYCLES",
     "frame_start": 1,
     "frame_end": 8,
-    "frame_step": 1
+    "frame_step": 1,
+    "output_color_management": "OVERRIDE",
+    "output_display_device": "sRGB",
+    "output_view_transform": "Raw",
+    "output_look": "None",
+    "output_exposure": 0.0,
+    "output_gamma": 1.0,
+    "output_white_balance": false,
+    "output_use_curves": false
   },
   "confirmations": [
     {
@@ -228,6 +248,62 @@
       "proposed": "numbered PNGs + scene.blend + settings.json",
       "source": "method deliverables",
       "final": "numbered PNGs + scene.blend + settings.json"
+    },
+    {
+      "id": "P23",
+      "key": "output_color_management",
+      "proposed": "OVERRIDE",
+      "source": "image output override",
+      "final": "OVERRIDE"
+    },
+    {
+      "id": "P24",
+      "key": "output_display_device",
+      "proposed": "sRGB",
+      "source": "image output override",
+      "final": "sRGB"
+    },
+    {
+      "id": "P25",
+      "key": "output_view_transform",
+      "proposed": "Raw",
+      "source": "image output override",
+      "final": "Raw"
+    },
+    {
+      "id": "P26",
+      "key": "output_look",
+      "proposed": "None",
+      "source": "image output override",
+      "final": "None"
+    },
+    {
+      "id": "P27",
+      "key": "output_exposure",
+      "proposed": 0.0,
+      "source": "image output override",
+      "final": 0.0
+    },
+    {
+      "id": "P28",
+      "key": "output_gamma",
+      "proposed": 1.0,
+      "source": "image output override",
+      "final": 1.0
+    },
+    {
+      "id": "P29",
+      "key": "output_white_balance",
+      "proposed": false,
+      "source": "image output override",
+      "final": false
+    },
+    {
+      "id": "P30",
+      "key": "output_use_curves",
+      "proposed": false,
+      "source": "image output override",
+      "final": false
     }
   ],
   "source_frame_rate": 24.0,

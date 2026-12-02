@@ -1,7 +1,7 @@
 {
-  "output_sha256": "3840de5eaad50947f4e21983f81a49655a55ce7cbe31729995dabbeae4f3814b",
-  "original_png_sha256": "fa51e35bc705b4af905ca70b426943f93efdca93d4493dfbd75dbf6b6e778010",
-  "input_blend_sha256": "3a55ac203724f14fc51cf823934a369286b8d87d89003acf321ff00b540da784",
+  "output_sha256": "0e0a55181ccc52cf6b569b1a986998cb62f020c3f8b5027d10e6e90dd8195ec1",
+  "original_png_sha256": "51ff61c728029995c629ecf1938878f099a161fc0e32d5ba68f167b4ca28ba7b",
+  "input_blend_sha256": "a79260ac3f7a06a4094f199228683e58521c5fcfb5533ce9d2ac448aeb3a0f91",
   "rgba_max_abs_delta": [
     0,
     0,
@@ -15,7 +15,7 @@
   "input_directory_files": [
     "Rock.blend"
   ],
-  "distinct_paths_sampled": 10,
+  "distinct_paths_sampled": 11,
   "blender_blend_read_message": "Read blend: Rock.blend",
   "blender_render_message": "Saved: portable-0001.png",
   "scope": "Sampled Windows file handles are incomplete. Blender reported the source open and output save. The source blend had no unpacked file dependencies."

@@ -22,4 +22,4 @@ Work in a local, opaque Eevee material with lighting converted by Shader to RGB,
 
 Compare the complete material with its geometric normal against the new normal branch at the same ramp position. Look for breakup along the boundary on the object itself. Then compare the two rough images. Widening the interval below the bright stop increases dark coverage where the converted lighting falls in that interval. Marks should retain their scale and the silhouette should coincide. The final width is an art-direction choice specific to the shot. For roughness alone, confirm the current bright-stop position as the final value. In that case the image at the confirmed width should match the rough baseline.
 
-[Frame-checked lesson 25 study note](https://github.com/XYBuilds/3d-to-2d/blob/21ee75a877311a30b87b4a3f265836d2dd059554/docs/lessons/25/README.md).
+[Frame-checked lesson 25 study note](https://github.com/XYBuilds/3d-to-2d/blob/064c0f10de6c6d02e19484940e8b287e67302f83/docs/lessons/25/README.md).
