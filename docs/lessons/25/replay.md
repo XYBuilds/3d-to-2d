@@ -20,3 +20,7 @@ The pilot used BlenderLore commit `1080b85faf561ba98fc1ad63238f4e9c00a32b6a`, th
 Each of the seven process receipts includes the actual model and effort arguments, thread ID, number of attached images, prompt digest and CLI-reported usage. The four extraction calls reported 654,168 total tokens, counting the CLI's reported input and output. The two generation calls and one visual review reported a further 192,048. The public route review omits the machine-specific output directory. Its original digest is in the run evidence.
 
 [Process evidence and exact project extraction instruction](run.json) · [Visual review response](visual-review.json) · [Pipeline checks](pipeline-review.json) · [Run the pipeline](../../../tools/blenderlore/README.md)
+
+[Transfer the rough shadow boundary to an editable rock with the standalone skill](../../../skills/rough-shadow-boundary/README.md).
+
+[Read the Chinese collaborator trial and compare the verified rock renders](../../validation/rough-shadow-boundary/README.md).

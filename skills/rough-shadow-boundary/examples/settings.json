@@ -1,0 +1,221 @@
+{
+  "source": {
+    "source": "GameRock.blend",
+    "object": "Talus",
+    "material": "Lichen slate",
+    "mesh": {
+      "name": "Talus ridge mesh",
+      "vertices": 642,
+      "faces": 1280,
+      "sha256": "f0ad6f148d7726f4d8cc71d4485d0b815ba13b008483c14f3d326f2d3ec84aa6",
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "frame": 1,
+    "engine": "BLENDER_EEVEE",
+    "camera": {
+      "name": "Asset camera",
+      "type": "ORTHO",
+      "matrix_world": [
+        [
+          0.894427,
+          -0.148417,
+          0.421868,
+          3.0
+        ],
+        [
+          0.447214,
+          0.296833,
+          -0.843736,
+          -6.0
+        ],
+        [
+          0.0,
+          0.943325,
+          0.331869,
+          2.4
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "ortho_scale": 3.25,
+      "lens_mm": 50.0,
+      "shift": [
+        0.0,
+        0.0
+      ]
+    },
+    "lights": [
+      {
+        "object": "Key sun",
+        "type": "SUN",
+        "angle_radians": 0.20944,
+        "energy": 3.5,
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "matrix_world": [
+          [
+            0.6,
+            0.516145,
+            -0.611224,
+            0.0
+          ],
+          [
+            -0.8,
+            0.387109,
+            -0.458418,
+            0.0
+          ],
+          [
+            -0.0,
+            0.76403,
+            0.645181,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    ],
+    "world": {
+      "name": "Overcast",
+      "color": [
+        0.19,
+        0.24,
+        0.32,
+        1.0
+      ],
+      "strength": 0.18
+    },
+    "render": {
+      "resolution": [
+        512,
+        384
+      ],
+      "percentage": 100,
+      "pixel_aspect": [
+        1.0,
+        1.0
+      ],
+      "transparent": true,
+      "format": "PNG",
+      "channels": "RGBA",
+      "depth": "8"
+    },
+    "display": {
+      "device": "sRGB",
+      "view": "Standard",
+      "look": "None",
+      "exposure": 0.0,
+      "gamma": 1.0
+    },
+    "texture": {
+      "coordinates": "Generated",
+      "mapping_type": "POINT",
+      "mapping": {
+        "Location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "pigment_scale": 7.5
+    },
+    "ramp": {
+      "interpolation": "CONSTANT",
+      "stops": [
+        [
+          0.0,
+          [
+            0.074,
+            0.115,
+            0.133,
+            1.0
+          ]
+        ],
+        [
+          0.32,
+          [
+            0.41,
+            0.49,
+            0.4,
+            1.0
+          ]
+        ]
+      ]
+    },
+    "source_sha256": "86150984b5bc78eb03f3658b4716ff8e6f64ddaf33b5b8e09a0beab9a8d00f72"
+  },
+  "settings": {
+    "voronoi_w": -0.1,
+    "source_sha256": "86150984b5bc78eb03f3658b4716ff8e6f64ddaf33b5b8e09a0beab9a8d00f72",
+    "noise_distortion": 0,
+    "noise_roughness": 0.5,
+    "linear_light_fac": 0.48,
+    "noise_detail": 15,
+    "voronoi_randomness": 1.0,
+    "voronoi_scale": 2.3,
+    "noise_scale": 4.7,
+    "bright_stop": 0.44,
+    "voronoi_exponent": 0.5
+  },
+  "destination": "control",
+  "final_bright_stop": 0.44,
+  "fixed_recipe": {
+    "noise": "3D fBM, Normalize on, Lacunarity 2",
+    "mix": "Linear Light, Clamp off",
+    "voronoi": "4D F1 Minkowski, Normalize off, Detail 0"
+  },
+  "outputs": [
+    "smooth.png",
+    "rough-before.png",
+    "rough-wide.png",
+    "Rock.blend",
+    "settings.json"
+  ]
+}

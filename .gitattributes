@@ -1,2 +1,5 @@
 tools/blenderlore/b471.patch text eol=lf
 docs/lessons/25/pipeline-review.json -text
+# Keep the tested installation byte-for-byte reproducible across checkouts.
+skills/rough-shadow-boundary/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+docs/validation/rough-shadow-boundary/result/settings.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
