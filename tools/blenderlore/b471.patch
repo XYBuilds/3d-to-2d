@@ -1,0 +1,449 @@
+diff --git a/skills/blender-pipeline/generation/scripts/codex_cli_chat_bridge.py b/skills/blender-pipeline/generation/scripts/codex_cli_chat_bridge.py
+index a77a9f2..236db7f 100644
+--- a/skills/blender-pipeline/generation/scripts/codex_cli_chat_bridge.py
++++ b/skills/blender-pipeline/generation/scripts/codex_cli_chat_bridge.py
+@@ -36,8 +36,8 @@ def _usage(stdout: str) -> dict[str, int]:
+ def validate_codex_request(payload: Mapping[str, Any], model: str) -> str:
+     """Reject unsupported content before reserving/submitting a durable call."""
+
+-    if model not in {"gpt-5.6-sol", "gpt-5.5"}:
+-        raise CodexBridgeError("Codex replay requires gpt-5.6-sol or explicit gpt-5.5")
++    if model not in {"gpt-6.2-sol", "gpt-5.5"}:
++        raise CodexBridgeError("Codex replay requires gpt-6.2-sol or explicit gpt-5.5")
+     if payload.get("model", model) != model:
+         raise CodexBridgeError("payload model differs from the pinned replay model")
+     executable = shutil.which("codex")
+@@ -151,6 +151,7 @@ def send_codex_chat(
+             "exec",
+             "-m",
+             model,
++            "-c", 'model_reasoning_effort="high"',
+             "--ephemeral",
+             "--ignore-user-config",
+             "--ignore-rules",
+@@ -179,8 +180,9 @@ def send_codex_chat(
+             {"TMPDIR": str(temporary), "TMP": str(temporary), "TEMP": str(temporary)}
+         )
+         try:
+-            completed = subprocess.run(
+-                command,
++            from b471_turn import run_turn
++            completed = run_turn(
++                command, stage=logical_call_id,
+                 input=prompt,
+                 text=True,
+                 stdout=subprocess.PIPE,
+diff --git a/skills/blender-pipeline/generation/scripts/run_video_replay_main.py b/skills/blender-pipeline/generation/scripts/run_video_replay_main.py
+index 805af6a..166e57a 100755
+--- a/skills/blender-pipeline/generation/scripts/run_video_replay_main.py
++++ b/skills/blender-pipeline/generation/scripts/run_video_replay_main.py
+@@ -31,7 +31,7 @@ DEFAULT_ENDPOINT = os.environ.get(
+     "BLENDER_PIPELINE_API_ENDPOINT",
+     "",
+ )
+-DEFAULT_MODEL = os.environ.get("BLENDER_PIPELINE_MODEL", "gpt-5.6-sol")
++DEFAULT_MODEL = os.environ.get("BLENDER_PIPELINE_MODEL", "gpt-6.2-sol")
+ MIN_VERIFIED_STEPS = int(
+     os.environ.get("BLENDER_PIPELINE_MIN_VERIFIED_STEPS", "4") or "4"
+ )
+@@ -1274,16 +1274,16 @@ def validate_forced_tutorial_runtime(args: argparse.Namespace) -> None:
+         or not model.isprintable()
+     ):
+         raise RuntimeError("tutorial model must be a non-empty, single-line model ID")
+-    if provider == "codex-cli" and model not in {"gpt-5.6-sol", "gpt-5.5"}:
++    if provider == "codex-cli" and model not in {"gpt-6.2-sol", "gpt-5.5"}:
+         raise RuntimeError(
+-            "Codex tutorial extraction requires gpt-5.6-sol, with gpt-5.5 "
++            "Codex tutorial extraction requires gpt-6.2-sol, with gpt-5.5 "
+             "allowed only as the explicit fallback"
+         )
+     if provider == "codex-cli" and (model == "gpt-5.5") != bool(
+         getattr(args, "tutorial_fallback_reason", "").strip()
+     ):
+         raise RuntimeError(
+-            "gpt-5.5 extraction requires --tutorial-fallback-reason; omit it for gpt-5.6-sol"
++            "gpt-5.5 extraction requires --tutorial-fallback-reason; omit it for gpt-6.2-sol"
+         )
+     if provider == "api" and (
+         not DEFAULT_SECRET.is_file() or DEFAULT_SECRET.stat().st_mode & 0o077
+diff --git a/skills/blender-pipeline/generation/scripts/run_video_strict_replay.py b/skills/blender-pipeline/generation/scripts/run_video_strict_replay.py
+index 0f04922..2d5d612 100755
+--- a/skills/blender-pipeline/generation/scripts/run_video_strict_replay.py
++++ b/skills/blender-pipeline/generation/scripts/run_video_strict_replay.py
+@@ -46,7 +46,7 @@ ENDPOINT = os.environ.get(
+     "BLENDER_PIPELINE_API_ENDPOINT",
+     "",
+ )
+-MODEL = os.environ.get("BLENDER_PIPELINE_MODEL", "gpt-5.6-sol")
++MODEL = os.environ.get("BLENDER_PIPELINE_MODEL", "gpt-6.2-sol")
+ BLENDER = Path(
+     os.environ.get("BLENDER_PIPELINE_BLENDER") or shutil.which("blender") or "blender"
+ )
+diff --git a/skills/blender-pipeline/reproduction/scripts/launch_video2blender_reproduction.py b/skills/blender-pipeline/reproduction/scripts/launch_video2blender_reproduction.py
+index 3c740e8..4ca3823 100755
+--- a/skills/blender-pipeline/reproduction/scripts/launch_video2blender_reproduction.py
++++ b/skills/blender-pipeline/reproduction/scripts/launch_video2blender_reproduction.py
+@@ -920,7 +920,7 @@ def build_plan(args: argparse.Namespace) -> dict[str, Any]:
+         reason = str(args.tutorial_fallback_reason).strip()
+         if (args.tutorial_model == "gpt-5.5") != bool(reason):
+             raise LaunchError(
+-                "gpt-5.5 extraction requires --tutorial-fallback-reason; omit it for gpt-5.6-sol"
++                "gpt-5.5 extraction requires --tutorial-fallback-reason; omit it for gpt-6.2-sol"
+             )
+         if not replay_enabled:
+             raise LaunchError(
+@@ -1391,8 +1391,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+     )
+     parser.add_argument(
+         "--tutorial-model",
+-        choices=("gpt-5.6-sol", "gpt-5.5"),
+-        default="gpt-5.6-sol",
++        choices=("gpt-6.2-sol", "gpt-5.5"),
++        default="gpt-6.2-sol",
+         help="Model for extraction; gpt-5.5 is an explicit fallback only.",
+     )
+     parser.add_argument(
+@@ -1404,7 +1404,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+     parser.add_argument(
+         "--tutorial-fallback-reason",
+         default="",
+-        help="Why gpt-5.6-sol is unavailable; required for gpt-5.5 extraction.",
++        help="Why gpt-6.2-sol is unavailable; required for gpt-5.5 extraction.",
+     )
+     parser.add_argument(
+         "--tutorial-window-budget",
+diff --git a/skills/blender-pipeline/scripts/pipeline_launcher.py b/skills/blender-pipeline/scripts/pipeline_launcher.py
+index 3c50e92..5cfe26b 100644
+--- a/skills/blender-pipeline/scripts/pipeline_launcher.py
++++ b/skills/blender-pipeline/scripts/pipeline_launcher.py
+@@ -106,7 +106,7 @@ def parser(provider: str) -> argparse.ArgumentParser:
+     )
+     p.add_argument(
+         "--model",
+-        choices=("gpt-5.6-sol", "gpt-5.5") if provider == "codex-cli" else None,
++        choices=("gpt-6.2-sol", "gpt-5.5") if provider == "codex-cli" else None,
+         help="API: provider model ID; overrides the model saved in --config",
+     )
+     p.add_argument(
+@@ -239,7 +239,7 @@ def configure(args: argparse.Namespace, provider: str) -> int:
+     model = model_id(
+         args.model
+         if args.model is not None
+-        else input("Model [gpt-5.6-sol]: ").strip() or "gpt-5.6-sol"
++        else input("Model [gpt-6.2-sol]: ").strip() or "gpt-6.2-sol"
+     )
+     dest.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+     created = []
+@@ -300,16 +300,16 @@ def settings(args: argparse.Namespace, provider: str) -> dict:
+     ):
+         raise ValueError("Every configuration value must be a nonempty string")
+     model = model_id(
+-        args.model if args.model is not None else config.get("model", "gpt-5.6-sol")
++        args.model if args.model is not None else config.get("model", "gpt-6.2-sol")
+     )
+     if provider == "codex-cli":
+-        if model not in {"gpt-5.6-sol", "gpt-5.5"}:
++        if model not in {"gpt-6.2-sol", "gpt-5.5"}:
+             raise ValueError(
+-                "Codex model must be gpt-5.6-sol, or explicit gpt-5.5 fallback"
++                "Codex model must be gpt-6.2-sol, or explicit gpt-5.5 fallback"
+             )
+         if (model == "gpt-5.5") != bool(args.fallback_reason.strip()):
+             raise ValueError(
+-                "gpt-5.5 requires --fallback-reason; omit that reason for gpt-5.6-sol"
++                "gpt-5.5 requires --fallback-reason; omit that reason for gpt-6.2-sol"
+             )
+     if args.max_replay_calls < 1 or args.max_replay_tokens < 1:
+         raise ValueError("Replay budgets must be positive")
+@@ -726,6 +726,8 @@ def execute(provider: str, argv: list[str] | None) -> int:
+             ]
+         ),
+         "extract_only": args.extract_only,
++        "b471_inputs": {name: os.environ.get(name, "") for name in
++                        ("B471_VIDEO_SHA256", "B471_ASR_SHA256", "B471_SPEECH_NOTE", "B471_PATCH_SHA256", "B471_PROMPT_SHA256")},
+         "max_extraction_calls": args.max_extraction_calls,
+         "max_replay_calls": args.max_replay_calls,
+         "max_replay_tokens": args.max_replay_tokens,
+@@ -734,7 +736,12 @@ def execute(provider: str, argv: list[str] | None) -> int:
+         print(json.dumps(plan, ensure_ascii=False, indent=2))
+         return 0
+     check_dependencies(args, options)
+-    if out.exists() and any(out.iterdir()):
++    if os.environ.get("B471_RESUME") == "1":
++        if (not args.extract_only or args.asset or (out / "tutorial_manifest.json").exists()
++                or not (out / "launch_manifest.json").is_file()
++                or json.loads((out / "launch_manifest.json").read_text(encoding="utf-8")) != plan):
++            raise ValueError("Resume requires the same inputs and an incomplete notes-only run.")
++    elif out.exists() and any(out.iterdir()):
+         raise ValueError(
+             "Output directory must be new/empty; previous results are never silently overwritten"
+         )
+@@ -788,7 +795,7 @@ def execute(provider: str, argv: list[str] | None) -> int:
+         for item in learner:
+             cmd.extend(["--input-asset", str(item)])
+         if args.transcript:
+-            cmd.extend(["--transcript", str(existing(args.transcript))])
++            cmd.extend(["--transcript", str(existing(args.transcript)), "--provided-transcript-only"])
+         if args.fallback_reason:
+             cmd.extend(["--fallback-reason", args.fallback_reason])
+         if args.max_extraction_calls is not None:
+diff --git a/skills/blender-pipeline/tutorial-extraction/references/markdown-layout.md b/skills/blender-pipeline/tutorial-extraction/references/markdown-layout.md
+index 4935253..382958d 100644
+--- a/skills/blender-pipeline/tutorial-extraction/references/markdown-layout.md
++++ b/skills/blender-pipeline/tutorial-extraction/references/markdown-layout.md
+@@ -11,4 +11,4 @@ Use a restrained structure that renders well in common Markdown viewers and rema
+ - Keep screenshots large enough to identify the editor, panel, node, or control. Crop phone-video margins only when they add no evidence.
+ - Avoid ornamental badges, marketing copy, repeated metadata, raw HTML layout, and statements about the document format itself.
+
+-QA the rendered Markdown, not only its source. Require readable Chinese text, working relative image links, accurate captions, useful heading hierarchy, tables that remain compact, and no unreferenced image files. The first referenced image must byte-match the selected source-video frame.
++QA the rendered Markdown, not only its source. Require readable English text, working relative image links, accurate captions, useful heading hierarchy, tables that remain compact, and no unreferenced image files. The first referenced image must byte-match the selected source-video frame.
+diff --git a/skills/blender-pipeline/tutorial-extraction/scripts/extract_video_tutorial.py b/skills/blender-pipeline/tutorial-extraction/scripts/extract_video_tutorial.py
+index 6b8aa80..1211bd3 100755
+--- a/skills/blender-pipeline/tutorial-extraction/scripts/extract_video_tutorial.py
++++ b/skills/blender-pipeline/tutorial-extraction/scripts/extract_video_tutorial.py
+@@ -48,8 +48,8 @@ def build_parser() -> argparse.ArgumentParser:
+     parser.add_argument("--profile", choices=sorted(PROFILES), default="balanced")
+     parser.add_argument(
+         "--model",
+-        default="gpt-5.6-sol",
+-        help="API model ID; codex-cli supports gpt-5.6-sol or explicit fallback gpt-5.5",
++        default="gpt-6.2-sol",
++        help="API model ID; codex-cli supports gpt-6.2-sol or explicit fallback gpt-5.5",
+     )
+     parser.add_argument("--provider", choices=sorted(ALLOWED_PROVIDERS), default="api")
+     parser.add_argument(
+@@ -62,7 +62,7 @@ def build_parser() -> argparse.ArgumentParser:
+     parser.add_argument(
+         "--fallback-reason",
+         default="",
+-        help="codex-cli only: required for gpt-5.5 and forbidden for gpt-5.6-sol",
++        help="codex-cli only: required for gpt-5.5 and forbidden for gpt-6.2-sol",
+     )
+     parser.add_argument("--transcript", type=Path)
+     parser.add_argument(
+diff --git a/skills/blender-pipeline/tutorial-extraction/scripts/tutorial_extraction_core.py b/skills/blender-pipeline/tutorial-extraction/scripts/tutorial_extraction_core.py
+index a7479e5..373a57e 100755
+--- a/skills/blender-pipeline/tutorial-extraction/scripts/tutorial_extraction_core.py
++++ b/skills/blender-pipeline/tutorial-extraction/scripts/tutorial_extraction_core.py
+@@ -32,7 +32,7 @@ import requests
+ SCHEMA_STEPS = "video2blender-tutorial-steps.v2"
+ SCHEMA_CANDIDATES = "video2blender-tutorial-candidates.v2"
+ SCHEMA_MANIFEST = "video2blender-tutorial-manifest.v2"
+-ALLOWED_MODELS = {"gpt-5.6-sol", "gpt-5.5"}
++ALLOWED_MODELS = {"gpt-6.2-sol", "gpt-5.5"}
+ ALLOWED_PROVIDERS = {"api", "codex-cli"}
+ UNKNOWN_VALUES = {
+     "",
+@@ -189,8 +189,8 @@ def model_identity_matches(requested: str, observed: str) -> bool:
+     if requested and requested == observed:
+         return True
+     normalized = re.sub(r"[^a-z0-9]+", "", observed.casefold())
+-    if requested == "gpt-5.6-sol":
+-        return "gpt56sol" in normalized
++    if requested == "gpt-6.2-sol":
++        return "gpt62sol" in normalized
+     if requested == "gpt-5.5":
+         return "gpt55" in normalized and "gpt56" not in normalized
+     return False
+@@ -214,7 +214,7 @@ def validate_model_fallback(
+             "model must be a non-empty single-line ID of at most 256 characters without surrounding whitespace"
+         )
+     if provider == "codex-cli" and model not in ALLOWED_MODELS:
+-        raise ExtractionError("model must be gpt-5.6-sol or explicit fallback gpt-5.5")
++        raise ExtractionError("model must be gpt-6.2-sol or explicit fallback gpt-5.5")
+     reason = fallback_reason.strip()
+     if len(reason) > 500 or any(character in reason for character in "\r\n"):
+         raise ExtractionError(
+@@ -222,8 +222,8 @@ def validate_model_fallback(
+         )
+     if provider == "codex-cli" and model == "gpt-5.5" and not reason:
+         raise ExtractionError("gpt-5.5 requires a non-empty --fallback-reason")
+-    if provider == "codex-cli" and model == "gpt-5.6-sol" and reason:
+-        raise ExtractionError("--fallback-reason is forbidden when using gpt-5.6-sol")
++    if provider == "codex-cli" and model == "gpt-6.2-sol" and reason:
++        raise ExtractionError("--fallback-reason is forbidden when using gpt-6.2-sol")
+     return reason
+
+
+@@ -1650,7 +1650,7 @@ class CodexCliModelClient:
+     def __init__(self, *, model: str, profile: Profile, call_budget: int):
+         if model not in ALLOWED_MODELS:
+             raise ExtractionError(
+-                "model must be gpt-5.6-sol or explicit fallback gpt-5.5"
++                "model must be gpt-6.2-sol or explicit fallback gpt-5.5"
+             )
+         executable = shutil.which("codex")
+         if executable is None:
+@@ -1712,6 +1712,7 @@ class CodexCliModelClient:
+                 "exec",
+                 "-m",
+                 self.model,
++                "-c", 'model_reasoning_effort="high"',
+                 "--ephemeral",
+                 "--ignore-user-config",
+                 "--ignore-rules",
+@@ -1731,8 +1732,9 @@ class CodexCliModelClient:
+             child_environment.pop("BLENDER_PIPELINE_API_ENDPOINT", None)
+             child_environment.pop("BLENDER_PIPELINE_API_KEY_FILE", None)
+             try:
+-                completed = subprocess.run(
+-                    command,
++                from b471_turn import run_turn
++                completed = run_turn(
++                    command, stage=os.environ["B471_EXTRACTION_STAGE"],
+                     input=cli_prompt,
+                     text=True,
+                     stdout=subprocess.PIPE,
+diff --git a/skills/blender-pipeline/tutorial-extraction/scripts/validate_tutorial_package.py b/skills/blender-pipeline/tutorial-extraction/scripts/validate_tutorial_package.py
+index 85b06b5..6456d6a 100755
+--- a/skills/blender-pipeline/tutorial-extraction/scripts/validate_tutorial_package.py
++++ b/skills/blender-pipeline/tutorial-extraction/scripts/validate_tutorial_package.py
+@@ -267,8 +267,8 @@ def validate_package(path: Path, *, allow_workspace_source: bool = False) -> lis
+         issues.append("manifest provider must be api or codex-cli")
+     if provider == "codex-cli" and requested_model == "gpt-5.5" and not fallback_reason:
+         issues.append("gpt-5.5 manifest requires a non-empty fallback_reason")
+-    if provider == "codex-cli" and requested_model == "gpt-5.6-sol" and fallback_reason:
+-        issues.append("gpt-5.6-sol manifest forbids fallback_reason")
++    if provider == "codex-cli" and requested_model == "gpt-6.2-sol" and fallback_reason:
++        issues.append("gpt-6.2-sol manifest forbids fallback_reason")
+     try:
+         core.validate_model_fallback(
+             requested_model, fallback_reason, provider=provider
+diff --git a/skills/blender-pipeline/tutorial-extraction/scripts/visual_tutorial_pipeline.py b/skills/blender-pipeline/tutorial-extraction/scripts/visual_tutorial_pipeline.py
+index 5f15498..8b48c80 100755
+--- a/skills/blender-pipeline/tutorial-extraction/scripts/visual_tutorial_pipeline.py
++++ b/skills/blender-pipeline/tutorial-extraction/scripts/visual_tutorial_pipeline.py
+@@ -90,23 +90,28 @@ class CachedCalls:
+         self.cache_hits = 0
+
+     def call(self, stage: str, prompt: str, images: Sequence[Path]) -> dict:
+-        prompt = self.context + "\n\n" + prompt
++        os.environ["B471_EXTRACTION_STAGE"] = stage
++        project_prompt = Path(os.environ["B471_PROMPT"]).read_text(encoding="utf-8").strip()
++        prompt = self.context + "\n\n" + project_prompt + "\n\n" + prompt
+         identity = transport.canonical_sha256(
+             {
+                 "model": self.client.model,
++                "reasoning_effort": "high",
+                 "provider": type(self.client).__name__,
+                 "prompt": prompt,
+                 "images": [transport.sha256_path(p) for p in images],
+             }
+         )
+         path = self.root / "responses" / f"{stage}-{identity}.json"
+-        if path.is_file():
++        from b471_turn import can_resume, bind_response
++        if can_resume(stage, path):
+             self.cache_hits += 1
+             value = json.loads(path.read_text(encoding="utf-8"))
+         else:
+             value = self.client.call(prompt, list(images))
+             transport.reject_sensitive_echo(value, key=self.key, endpoint=self.endpoint)
+             transport.atomic_json(path, value)
++            bind_response(stage, path)
+         return value
+
+
+@@ -190,34 +195,34 @@ def timestamp(value: float) -> str:
+
+ def render_markdown(doc: Mapping[str, Any], source: Mapping[str, Any]) -> str:
+     lines = [
+-        f"# {doc['content_name']}教程",
++        f"# {doc['content_name']}",
+         "",
+         doc["purpose"],
+         "",
+-        f"![视频中的最终效果](image/{Path(doc['cover_frame']).name})",
++        f"![Final result in the original](image/{Path(doc['cover_frame']).name})",
+         "",
+         doc["final_result_description"],
+         "",
+         "## You will need",
+         "",
+-        "目标版本：Blender 4.1 / 5.1.2。"
++        "Compatibility targets: Blender 4.1 / 5.1.2. "
+         + str(
+             doc.get("compatibility_notes")
+-            or "以下步骤按视频界面描述，未执行跨版本复现验证。"
++            or "The operations follow the source interface. Cross-version behavior is untested."
+         ),
+         "",
+-        f"起始场景：{doc['starting_scene']}",
++        f"Starting scene: {doc['starting_scene']}",
+         "",
+     ]
+     if doc.get("learner_inputs"):
+         for item in doc["learner_inputs"]:
+-            lines.append(f"- 输入素材：`input/{item['name']}`。{item['use']}")
++            lines.append(f"- Input: `input/{item['name']}`; {item['use']}")
+     else:
+-        lines.append("输入素材：无，`input/` 文件夹为空。")
++        lines.append("No learner files supplied.")
+     lines.append("")
+     parameters = doc.get("parameter_table", [])
+     if parameters:
+-        lines.extend(["## 参数速查", "", "| 设置 | 视频中的设置 |", "| --- | --- |"])
++        lines.extend(["## Parameter reference", "", "| Setting | Value and evidence |", "| --- | --- |"])
+         for row in parameters:
+             lines.append(
+                 "| "
+@@ -230,7 +235,7 @@ def render_markdown(doc: Mapping[str, Any], source: Mapping[str, Any]) -> str:
+     for step in doc["steps"]:
+         lines.extend(
+             [
+-                f"## {step['number']}. {step['title']}（{timestamp(step['time_start'])}–{timestamp(step['time_end'])}）",
++                f"## {step['number']}. {step['title']} ({timestamp(step['time_start'])}–{timestamp(step['time_end'])})",
+                 "",
+             ]
+         )
+@@ -246,18 +251,18 @@ def render_markdown(doc: Mapping[str, Any], source: Mapping[str, Any]) -> str:
+         )
+         if step.get("explanation"):
+             lines.extend([step["explanation"], ""])
+-        lines.extend([f"完成时：{step['expected']}", ""])
++        lines.extend([f"Expected result: {step['expected']}", ""])
+         if step.get("correction"):
+             lines.extend([step["correction"], ""])
+     lines.extend(
+         [
+-            "## 收尾与保存",
++            "## Finishing the lesson",
+             "",
+             doc["closing"],
+             "",
+-            f"来源：[{source.get('id') or source.get('title')}]({source.get('url')})"
++            f"Source: [{source.get('id') or source.get('title')}]({source.get('url')})"
+             if source.get("url")
+-            else f"来源：{source.get('title')}（本地视频）",
++            else f"Source: {source.get('title')} (local original)",
+             "",
+         ]
+     )
+@@ -653,6 +658,7 @@ def extract_visual_tutorial(
+                 "window": [start, end],
+                 "frames": rows,
+                 "available_learner_assets": list(assets),
++                "speech_evidence": os.environ.get("B471_SPEECH_NOTE", ""),
+                 "transcript": transport.segments_text(
+                     speech.segments, start, end, limit=16000
+                 ),
+@@ -734,15 +740,16 @@ compatibility_notes (state untested versions), learner_inputs [{name,use}], miss
+ cover_frame, final_result_description, parameter_table [{setting,value}], closing,
+ and steps [{number,time_start,time_end,title,actions:[string],evidence_frame,caption,
+ explanation,expected,correction,object,parameters:{},claims:[{text,status,at,frame}]}].
+-Use Chinese prose, preserve relevant original UI names. Every exact fact must be supported by a
++Use English prose and preserve legible original UI names verbatim. Every exact visual fact must be supported by a
+ shown claim; label recommendations clearly in learner prose. Do not insert harness/QA/grading
+ instructions, check IDs or background project assumptions. Explain where inputs and objects
+-come from and what each operation produces. Preserve the whole process, not only isolated
++come from and what each operation produces. Keep every non-recommendation claim at a numeric timestamp within its own step bounds. Preserve the whole process, not only isolated
+ verified fragments. Merge duplicate adjacent micro-actions, retain chronological causal order.
+ Use one unique screenshot per step and a different actual final-result frame for the cover.
+ Use nonoverlapping chronological time ranges of positive duration for the ordered steps.
+ Choose frames ONLY from inspected_frames, and keep step screenshots within the step time range.
+-If a required asset is unavailable, return it in missing_inputs rather than inventing it.
++Describe unavailable demonstration files in starting_scene as reproduction prerequisites.
++Only list supplied files in learner_inputs. The study note itself requires no additional files.
+ Do not claim cross-version execution tests have taken place. Do not write a Blender solution.
+ """
+         document_context = json.dumps(
