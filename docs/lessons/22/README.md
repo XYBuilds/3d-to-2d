@@ -155,3 +155,5 @@ Inspect the edited texture from more than one angle and check where the marks cr
 Source: B471 English original, lesson 22 (local original)
 
 [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

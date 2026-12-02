@@ -175,3 +175,5 @@ Recommendation. Preview the complete camera action at its intended playback rang
 Source: B471 English original, lesson 16 (local original)
 
 [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

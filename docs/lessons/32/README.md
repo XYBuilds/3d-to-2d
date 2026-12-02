@@ -30,3 +30,5 @@ The B471 English original `32.mp4` demonstrates three kinds of motion. Pin a fla
 **Production decision.** Use cloth when forces and contact should drive folds. Use bones when specific silhouette poses must occur on chosen frames. Wind strength, mass, mesh density and collision settings need a scene-scale trial. Bone count, mesh weights and key timing depend on the artwork. These are candidates for independent testing.
 
 [Chapter 4 task guide](../procedural-materials-and-effects.md) · [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

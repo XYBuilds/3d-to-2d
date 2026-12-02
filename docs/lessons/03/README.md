@@ -324,3 +324,5 @@ Source: B471 English original, lesson 3 (local original)
 Use the actual viewport labels to decode the axis-view demonstration. At 01:58 Numpad 7 gives Top. At 02:00 Numpad 9 switches from that view to Bottom. Numpad 3 gives Right at 02:02 and Ctrl+Numpad 3 gives Left at 02:04. Numpad 1 gives Front at 02:07 and Ctrl+Numpad 1 gives Back at 02:09. Some of the spoken directions differ from the viewport.
 
 [Chapter 1 goals, exercises and method candidates](../chapter-01.md) · [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

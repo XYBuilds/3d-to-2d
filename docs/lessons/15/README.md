@@ -376,3 +376,5 @@ Check the scene from the reference camera and from an oblique view. From the cam
 Source: B471 English original, lesson 15 (local original)
 
 [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

@@ -32,3 +32,5 @@ Use density to determine where light travels through a volume. The B471 English 
 **Production decision.** Mesh voxel resolution and displacement affect cloud shape. Bounds, density, light, render engine and sample quality affect fog. The emission alternative needs a separate check against the desired light interaction. These are candidate approaches, with transfer and performance on another scene still to be measured.
 
 [Chapter 4 task guide](../procedural-materials-and-effects.md) · [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

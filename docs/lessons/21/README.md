@@ -578,3 +578,5 @@ Keep the original Projection UV map, the Clear unwrap, the retouched Clear.001 i
 Source: B471 English original, lesson 21 (local original)
 
 [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

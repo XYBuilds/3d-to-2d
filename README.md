@@ -17,6 +17,8 @@ The skill inspects the scene and proposes values for confirmation. Choose which 
 
 ## Study and reproduce a lesson
 
+Choose a [production task](docs/production-tasks.md) to find the relevant original lessons, prerequisites and transfer status across all seven chapters.
+
 The [foundation and bounce exercises](docs/lessons/chapter-01.md) distinguish basic controls from animation techniques. The [modeling and layered-camera guide](docs/lessons/modeling-and-layered-shots.md) traces which project state carries from one original to the next. Candidate methods in the notes identify operations that still need an independent transfer trial.
 
 Maintainers can rerun the [BlenderLore English extraction workflow](tools/blenderlore/README.md) with their local originals. The individual lesson receipts identify the source hashes and the actual Sol-high extraction turns. The [lesson 25 Astra review](docs/lessons/25/astra-review.md) separately checks the revised English note against the original frames.

@@ -150,3 +150,5 @@ Source: B471 English original, lesson 4 (local original)
 At 01:06 the older Add-ons list includes `Import-Export: Import Images as Planes`. At 01:12 the later example opens Add → Image → `Mesh Plane` and at 01:14 the image-import file browser is open. The learner supplies an image and chooses its size and material options. This is preparation for importing separately drawn layers.
 
 [Chapter 1 goals, exercises and method candidates](../chapter-01.md) · [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

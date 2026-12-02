@@ -30,3 +30,5 @@ In the B471 English original `28.mp4`, a painted, transparent image provides the
 **Production decision.** Try moving the camera while holding the flame still, then scrub with the camera fixed to distinguish view-dependent placement from animated displacement. Brush shape, palette, discarded areas of alpha, glow and animation rate belong to the receiving shot. A comparable result on a second asset remains unverified.
 
 [Chapter 4 task guide](../procedural-materials-and-effects.md) · [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

@@ -882,3 +882,5 @@ Source: B471 English original, lesson 23 (local original)
 Narration evidence: English ASR recovered an introductory explanation through 38.00 s of 2223.29 s. Use visual evidence to cover the long demonstration that follows.
 
 [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

@@ -327,3 +327,5 @@ Source: B471 English original, lesson 9 (local original)
 Read the title bar at 03:53 (straight), 03:57 (forward) and 03:59 (different surfaces) to match the examples to their three supplied starting scenes. All three contain an editable rig and no saved action. The separate `timing_spacing.blend` scene visible at 02:00 and the tail and hand exercises mentioned at 05:00–05:14 have no corresponding standalone files in this chapter’s distribution.
 
 [Chapter 1 goals, exercises and method candidates](../chapter-01.md) · [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

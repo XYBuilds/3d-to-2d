@@ -321,3 +321,5 @@ Review the exercises in order. The World supplies the scene-wide environment, Po
 Source: B471 English original, lesson 19 (local original)
 
 [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

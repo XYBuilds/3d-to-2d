@@ -30,3 +30,5 @@ Use two ramps to give an animated sphere both a changing fire pattern and holes 
 **Production decision.** Test coverage, color, material render settings, displacement strength and the relative rates at the intended silhouette size. The chapter demonstrates setup and variants. Their transfer to another asset remains a candidate. [Lesson 28](../28/README.md) begins with a fresh mesh in an unsaved Blender 4.2 project and makes a painted image. It can be tried without the procedural ramp network.
 
 [Chapter 4 task guide](../procedural-materials-and-effects.md) · [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

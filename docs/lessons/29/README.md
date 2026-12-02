@@ -29,3 +29,5 @@ The B471 English original `29.mp4` shows two ways to give a sky motion. Move exi
 **Production decision.** Choose cloud drift from the camera's viewing distance. For the shaded asset choose edge image, tint, noise speed and placement. These are candidate methods for a future transfer trial. At 01:59 the instructor points to [lesson 31](../31/README.md) for volumetrics. At 02:12 that lesson shows the same `cloud_2.png` image and `cloud_2.001` object name in the village landscape during the fog exercise. Its first cloud is built independently from a mesh and a Volume object.
 
 [Chapter 4 task guide](../procedural-materials-and-effects.md) · [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

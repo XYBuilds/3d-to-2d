@@ -300,3 +300,5 @@ Source: B471 English original, lesson 1 (local original)
 At 03:51 the Navigation preferences show Perspective clear under Auto. At 03:55 Input shows `Emulate 3 Button Mouse` checked. The Blender profile in Wacom Tablet Properties at 04:11 binds the upper pen button to `Right click`, the lower button to `Middle click`, and the tip to `Click`. These controls depend on the learner’s input hardware. The build numbers shown earlier belong to the recording date.
 
 [Chapter 1 goals, exercises and method candidates](../chapter-01.md) · [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

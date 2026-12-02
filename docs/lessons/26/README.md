@@ -30,3 +30,5 @@ In the B471 English original `26.mp4`, the first plane reflects its surroundings
 **Production decision.** Reflective drift can be tried independently. Local contact ripples require the brush, canvas and material to agree. Changing a noise scale cannot repair a missing canvas attribute. Plane scale, vertex density, animation rate, environment and brush distance are project choices. Both methods and their combination are candidates. The chapter companions verify the beginner input only. Neither fire lesson takes this water simulation as its input.
 
 [Chapter 4 task guide](../procedural-materials-and-effects.md) · [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

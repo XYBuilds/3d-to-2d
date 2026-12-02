@@ -18,3 +18,5 @@ The opening grass field at 00:14 leads into a Geometry Nodes setup for a plane. 
 **Choose between lessons 30 and 41.** Lesson 30 assigns the painted group to a particle system’s density at 06:21–06:39, then demonstrates hair dynamics and a sphere with collision at 07:50–08:00 in `30.mp4`. In lesson 41 the vertex group selects faces for a node distributor, and proximity plus raycast fields act on the points before instancing. The lessons share a placement goal and use different editable scene setups. [Lesson 30 · Particle grass](../30/README.md)
 
 **Candidate method.** Use masked surface scattering for a field that should open around moving geometry. Test another terrain, replacement plants and a moving collider, checking the opening at multiple depths and the wind across frames. The scene’s density, distance range and ray threshold remain demonstration values. [Geometry Nodes task guide](../geometry-nodes.md)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

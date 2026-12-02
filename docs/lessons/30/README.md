@@ -33,3 +33,5 @@ The first exercise in the B471 English original `30.mp4` emits textured leaf car
 **Production decision.** The two candidates have different controls. For airborne leaves, choose leaf collection, lifetime, scale, gravity and force direction for the shot. For interactive grass, establish mesh scale, density group, clump pivots, dynamics and collision before evaluating appearance. The chapter's counts and velocity are example values. [Lesson 41](../41/README.md) scatters grass with Geometry Nodes and uses proximity and raycast fields to clear it around a collider.
 
 [Chapter 4 task guide](../procedural-materials-and-effects.md) · [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

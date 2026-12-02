@@ -435,3 +435,5 @@ Source: B471 English original, lesson 7 (local original)
 At 01:03 the overlay identifies Ctrl+R as Loop Cut. At 01:35 the bevel title card says B. Blender 5.2’s shipped default keymap binds mesh edge bevel to Ctrl+B and box selection to B. At 01:50–01:54 a close-up shows the geometry around an inside corner. At 02:05 the shortcut graphic says Shift+A for Add, although the caption says Shift R. At 03:10, L selects a connected piece of mesh beneath the pointer in Edit Mode. Use a practice mesh to compare the topology before and after these operations.
 
 [Chapter 1 goals, exercises and method candidates](../chapter-01.md) · [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

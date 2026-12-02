@@ -710,3 +710,5 @@ Source: B471 English original, lesson 33 (local original)
 Narration evidence: English ASR returned cues through 462.06 s of 1058.25 s. Use visible evidence to cover the remaining demonstration.
 
 [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

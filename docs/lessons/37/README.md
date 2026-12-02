@@ -54,3 +54,5 @@ Recolor the ground in `Material.001`. At 38:10 the two `Hue/Saturation/Value` no
 | Keep flowers legible in two layers of vegetation (34:39–45:06) | Use a different ground and stalk asset. Hold the camera fixed and compare base grass alone with the stalk system enabled. Then check center overlap and blade occlusion from the intended camera. |
 
 These are source-demonstrated candidates. Transfer to independent assets, compatible substitutes for the original brush and shader dependencies, and a rendered output remain unverified.
+
+[Find related production tasks and verified skills](../../production-tasks.md)

@@ -250,3 +250,5 @@ Source: B471 English original, lesson 5 (local original)
 At 00:32 the editor selector groups `Dope Sheet`, `Timeline` and `Graph Editor` together under Animation. At 02:26 the arrow identifies the boundary between areas. Changing one area's editor leaves the other area available for the scene. This is a layout prerequisite for following the animation demonstrations in lesson 08.
 
 [Chapter 1 goals, exercises and method candidates](../chapter-01.md) · [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

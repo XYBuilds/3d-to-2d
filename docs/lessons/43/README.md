@@ -163,3 +163,5 @@ Check recovered textures at the same scene frame and save the repaired working c
 Source: B471 English original, lesson 43 (local original)
 
 [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

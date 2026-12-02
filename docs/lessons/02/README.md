@@ -343,3 +343,5 @@ Source: B471 English original, lesson 2 (local original)
 At 02:21 System preferences show `Undo Steps` 100. At 02:35 Save & Load shows `Auto-Save` checked and `Timer (Minutes)` 2. They control different things. To work on the exercise rig in lesson 08, open the local practice file directly or append the `Ball_Rig` collection if you need a local editable copy.
 
 [Chapter 1 goals, exercises and method candidates](../chapter-01.md) · [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

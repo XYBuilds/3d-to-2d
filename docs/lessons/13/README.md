@@ -541,3 +541,5 @@ Source: B471 English original, lesson 13 (local original)
 Narration evidence: English ASR detected just one isolated word at 6.54–8.54 s in 452.95 s. It does not establish any spoken instruction. Base the lesson on visible operations.
 
 [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

@@ -516,3 +516,5 @@ Save a working copy after checking the drawing, fill, and travel together. Scrub
 Source: B471 English original, lesson 35 (local original)
 
 [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

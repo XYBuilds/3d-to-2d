@@ -318,3 +318,5 @@ Save the normal scene, the ID-map copy, and the projected scene with clear names
 Source: B471 English original, lesson 20 (local original)
 
 [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

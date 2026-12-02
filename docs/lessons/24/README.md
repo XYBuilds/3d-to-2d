@@ -30,3 +30,5 @@ Use a lit mesh in Eevee to turn changes in illumination into painted bands. Add 
 **Production decision.** Recheck ramp placement under the receiving asset's light, image mapping at its UV density, and outline thickness at its final screen size. The source values above are examples. This combined animated outline and material remains a candidate for transfer. The [lesson 25 material comparison](../25/README.md) returns to the named shader library seen at 01:20. Its [rough shadow boundary](../../../skills/rough-shadow-boundary/README.md) has a separate rock trial and parameter set. Carrying the edited Suzanne into that trial is unnecessary.
 
 [Chapter 4 task guide](../procedural-materials-and-effects.md) · [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

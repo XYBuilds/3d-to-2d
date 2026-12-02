@@ -344,3 +344,5 @@ Trace each material from its input to Material Output Surface. For the landscape
 Source: B471 English original, lesson 17 (local original)
 
 [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

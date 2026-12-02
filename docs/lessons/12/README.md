@@ -556,3 +556,5 @@ The perimeter exercise ends with one filled polygon. The cube and housing exerci
 Source: B471 English original, lesson 12 (local original)
 
 [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

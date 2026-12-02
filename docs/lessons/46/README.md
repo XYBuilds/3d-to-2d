@@ -187,3 +187,5 @@ Keep the two same-frame renders for the Shutter comparison. Set the camera focus
 Source: B471 English original, lesson 46 (local original)
 
 [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

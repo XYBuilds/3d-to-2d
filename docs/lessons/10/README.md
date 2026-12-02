@@ -434,3 +434,5 @@ Source: B471 English original, lesson 10 (local original)
 At 00:06 the narrator refers back to a forward bounce while the open file already bears the stepped exercise filename. At 00:59 the supplied platforms and ball explain why the learner can start from the exercise directly. The title bar at 06:40 still names the stepped file. The rig is stretched diagonally toward the next contact, and a flattened pose appears at 07:55. At 08:45 the shot has widened to show the full route. Use the supplied stepped scene to create your own action. Its playback range of 1–120 at 24 fps is a property of the supplied file, and the demonstrated key times are examples.
 
 [Chapter 1 goals, exercises and method candidates](../chapter-01.md) · [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

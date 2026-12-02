@@ -618,3 +618,5 @@ Source: B471 English original, lesson 8 (local original)
 At 02:26 the title bar names `Ball_rig.blend`. This standalone instructor project is absent from the distributed chapter folder. The three supplied exercises each contain the collection `Ball_Rig` and an armature object `ball_rig`. At 03:22 the blue playhead reads 15 while the caption says 50. The lower bounce apex belongs at frame 15 in the on-screen example. At 03:33–03:38, the floor pose is duplicated from frame 10 to frame 20. Observe the sharp ground contacts and smooth apex when checking handle types.
 
 [Chapter 1 goals, exercises and method candidates](../chapter-01.md) · [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

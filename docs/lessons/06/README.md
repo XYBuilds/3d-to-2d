@@ -574,3 +574,5 @@ Source: B471 English original, lesson 6 (local original)
 At 01:44 the Blender 4.2 Compositor header reads `Use Nodes`. The visible chain is `Render Layers` output `Image` → `Glare` input `Image`, then `Glare` output `Image` → `Composite` input `Image`. At 01:45 the menu opens over `Streaks`. At 01:46 `Bloom` is active, with quality `Medium`, `Mix` 0.000 and `Size` 8. The threshold field is clipped on screen and reads 1.000. At 01:48 the glow appears in the viewport. For output, 05:49 shows 1920 × 1080 at 300% and 24 fps, and 06:26 shows PNG with RGBA. The scale is a demonstration value. The resolution, file path and transparency needs belong to the output being made.
 
 [Chapter 1 goals, exercises and method candidates](../chapter-01.md) · [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

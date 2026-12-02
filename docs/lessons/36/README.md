@@ -642,3 +642,5 @@ Save a working copy of the Blender scene and save the painted images or pack the
 Source: B471 English original, lesson 36 (local original)
 
 [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

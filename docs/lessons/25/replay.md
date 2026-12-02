@@ -24,3 +24,5 @@ Each of the seven process receipts includes the actual model and effort argument
 [Transfer the rough shadow boundary to an editable rock with the standalone skill](../../../skills/rough-shadow-boundary/README.md).
 
 [Read the Chinese collaborator trial and compare the verified rock renders](../../validation/rough-shadow-boundary/README.md).
+
+[Find related production tasks and verified skills](../../production-tasks.md)

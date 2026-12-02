@@ -15,3 +15,5 @@ Use a second, flipped shell to draw a contour around a mesh. A painted alpha mas
 **Companion project.** Open `Chapter 6/3 Outline/outline_demo (2).blend` and select `Suzanne`. A read-only Blender 5.2 inspection found its `Geometry Nodes` modifier, the `lineart` material, both geometry paths into `Join Geometry`, and the saved `Thikness` → `To Min` link. The saved group also connects `Scene Time` → `Frame` to `Switch` → `False`, confirming the checkbox behavior. [Course inventory](../../course-inventory.md)
 
 **Candidate method.** Use the painted shell for a prop whose silhouette needs deliberate gaps and locally varying width. The course marks the group as an asset. Library discovery in a second file, silhouette behavior on another mesh and a transferable width range still need testing. [Geometry Nodes task guide](../geometry-nodes.md)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

@@ -319,3 +319,5 @@ Keep the CapCut project so the finished render, masked alternate render, title, 
 Source: B471 English original, lesson 47 (local original)
 
 [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)

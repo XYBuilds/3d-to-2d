@@ -329,3 +329,5 @@ Keep the transparent leaf and branch images available to their stroke materials 
 Source: B471 English original, lesson 34 (local original)
 
 [Run evidence](run.json)
+
+[Find related production tasks and verified skills](../../production-tasks.md)
