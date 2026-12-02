@@ -31,33 +31,35 @@
 
 ## 逐课对照
 
+文件名链接打开对应的英文笔记，笔记内附原片时间和本次提取凭据。已通过独立场景验证的方法见[制作方法与安装说明](../README.md)。
+
 英文名取自片头，中文名概括实际内容。第 37 节采用画面描述。时长四舍五入至秒。讲解和另录的完整操作演示各占一行，便于按需回查。第 22 节标作额外章节，也收录在编号主课中。
 
 ### 第一章 · 基础与动画
 
 | 英语原片 | 时长 | 学习内容 | 片头或原片定位 |
 |---|---:|---|---|
-| `1.mp4` | 4:24 | 下载与配置 Blender | Download and Setup |
-| `2.mp4` | 3:37 | 顶部菜单 | Top bar |
-| `3.mp4` | 4:52 | 视图导航 | Navigation |
-| `4.mp4` | 2:18 | 启用扩展 | Addons |
-| `5.mp4` | 3:00 | 工作区 | Workspaces |
-| `6.mp4` | 10:31 | 属性面板与渲染设置 | Properties |
-| `7.mp4` | 5:29 | 常用工具与快捷键 | Tools |
-| `8.mp4` | 11:45 | 时间线与动画工具 | Animation tools |
-| `9.mp4` | 5:18 | 动画原理 | Animation Principles。05:00 起讲带尾小球和手部运动弧线练习 |
-| `10.mp4` | 8:59 | 弹跳球演示 | Animation Principles (demo)。00:00 对照向前弹跳和多层台阶，06:37 起展示结果 |
+| [1.mp4](lessons/01/README.md) | 4:24 | 下载与配置 Blender | Download and Setup |
+| [2.mp4](lessons/02/README.md) | 3:37 | 顶部菜单 | Top bar |
+| [3.mp4](lessons/03/README.md) | 4:52 | 视图导航 | Navigation |
+| [4.mp4](lessons/04/README.md) | 2:18 | 启用扩展 | Addons |
+| [5.mp4](lessons/05/README.md) | 3:00 | 工作区 | Workspaces |
+| [6.mp4](lessons/06/README.md) | 10:31 | 属性面板与渲染设置 | Properties |
+| [7.mp4](lessons/07/README.md) | 5:29 | 常用工具与快捷键 | Tools |
+| [8.mp4](lessons/08/README.md) | 11:45 | 时间线与动画工具 | Animation tools |
+| [9.mp4](lessons/09/README.md) | 5:18 | 动画原理 | Animation Principles。05:00 起讲带尾小球和手部运动弧线练习 |
+| [10.mp4](lessons/10/README.md) | 8:59 | 弹跳球演示 | Animation Principles (demo)。00:00 对照向前弹跳和多层台阶，06:37 起展示结果 |
 
 ### 第二章 · 制作流程与镜头
 
 | 英语原片 | 时长 | 学习内容 | 片头或原片定位 |
 |---|---:|---|---|
-| `11.mp4` | 3:27 | 制作流程 | Pipelines。草图、分层、投影与最终输出 |
-| `12.mp4` | 8:17 | 多边形建模 | Modeling |
-| `13.mp4` | 7:33 | 车辆建模演示 | Modeling (demo)。用侧面参考图建立车体 |
-| `14.mp4` | 4:15 | 资产浏览器与模型导入导出 | Asset Browser |
-| `15.mp4` | 6:46 | 分层插画制作流程 | Simple PipeLine |
-| `16.mp4` | 2:07 | 相机动画 | Camera animation。在分层风景中移动镜头 |
+| [11.mp4](lessons/11/README.md) | 3:27 | 制作流程 | Pipelines。草图、分层、投影与最终输出 |
+| [12.mp4](lessons/12/README.md) | 8:17 | 多边形建模 | Modeling |
+| [13.mp4](lessons/13/README.md) | 7:33 | 车辆建模演示 | Modeling (demo)。用侧面参考图建立车体 |
+| [14.mp4](lessons/14/README.md) | 4:15 | 资产浏览器与模型导入导出 | Asset Browser |
+| [15.mp4](lessons/15/README.md) | 6:46 | 分层插画制作流程 | Simple PipeLine |
+| [16.mp4](lessons/16/README.md) | 2:07 | 相机动画 | Camera animation。在分层风景中移动镜头 |
 
 ### 第三章 · 材质、投影与手绘
 
@@ -76,7 +78,7 @@
 | 英语原片 | 时长 | 学习内容 | 片头或原片定位 |
 |---|---:|---|---|
 | `24.mp4` | 4:57 | 程序化着色与特效导论 | INTRO。开场列出卡通材质、水、火与云 |
-| `25.mp4` | 1:42 | 风格化着色器示例 | Style shaders |
+| [25.mp4](lessons/25/README.md) | 1:42 | 风格化着色器示例 | Style shaders |
 | `26.mp4` | 7:40 | 水材质 | WATER |
 | `27.mp4` | 4:56 | 着色器火焰 | FIRE。03:03 展示球面火焰 |
 | `28.mp4` | 7:20 | 火苗造型与动画 | Flame。00:44 重塑球体，06:49 画面显示分层火苗 |
@@ -109,11 +111,11 @@
 
 | 英语原片 | 时长 | 学习内容 | 片头或原片定位 |
 |---|---:|---|---|
-| `43.mp4` | 2:46 | 常见故障 | BUGS |
-| `44.mp4` | 3:55 | 场景渲染 | Render |
-| `45.mp4` | 8:01 | 合成 | COMPOSITING。演示 Eevee 与实时合成 |
-| `46.mp4` | 1:43 | 运动模糊与后期效果 | Motion Blur。片头亦提到景深和色彩管理 |
-| `47.mp4` | 3:53 | 渲染序列剪辑与输出 | CAPCUT。00:23 导入序列，03:36 竖屏剪辑 |
+| [43.mp4](lessons/43/README.md) | 2:46 | 常见故障 | BUGS |
+| [44.mp4](lessons/44/README.md) | 3:55 | 场景渲染 | Render |
+| [45.mp4](lessons/45/README.md) | 8:01 | 合成 | COMPOSITING。演示 Eevee 与实时合成 |
+| [46.mp4](lessons/46/README.md) | 1:43 | 运动模糊与后期效果 | Motion Blur。片头亦提到景深和色彩管理 |
+| [47.mp4](lessons/47/README.md) | 3:53 | 渲染序列剪辑与输出 | CAPCUT。00:23 导入序列，03:36 竖屏剪辑 |
 
 ## 配套练习与演示工程
 
@@ -131,14 +133,14 @@
 | 第四章，具体课节待核实 | `Chapter 4 VFX/Files/Monkey'.blend` | 含 Suzanne、相机、灯光与线稿材质。第 31 节用 Suzanne 演示体积，第 40 节另有独立描边工程。仅凭共享模型不足以锁定此文件的具体课节。 |
 | 34 | `Chapter 5 Grease Pencil/2 Brush/brushes4_3.blend`<br>`Chapter 5 Grease Pencil/2 Brush/brushes5_0_1.blend` | 两份均有 `GP_BRUSH_01` 等材质。第五章与第三章的同名文件大小、对象与材质清单不同，回查时保留所在章节。两份第五章笔刷的版本差异未验证。 |
 | 35 | `Chapter 5 Grease Pencil/3 GP_Animation/stikman.blend` | 含多个 GPencil 对象、笔画动作及相机动作。 |
-| 36 | `Chapter 5 Grease Pencil/4 GP_TO_MESH/GP_Mesh.blend` | 含植物树干、花苞节点组和笔刷材质，与本节的植物场景吻合。相邻第 37 节也展示花朵，未确认其使用这个具体工程。 |
+| 36、37 | `Chapter 5 Grease Pencil/4 GP_TO_MESH/GP_Mesh.blend` | 第 36 节 01:12、11:10 和第 37 节 01:10、26:40、44:40 的窗口标题均为 `GP_Mesh.blend`。配套工程含植物树干、花苞节点组和笔刷材质。第 37 节重新演示制作过程。两节录像与配套文件是否为同一保存版本仍待核实。 |
 | 38 | `Chapter 6/1_Intro/Procedural_eyes.blend` | 目录注明 Intro，内有几何节点、球体和动画数据。 |
 | 39 | `Chapter 6/2 Curve_toMesh/Curve_to_mesh.blend`<br>`Chapter 6/2 Curve_toMesh/Curve_to_mesh_demo_压制.mp4` | 工程内有 Bézier 曲线、树叶和 `Lians_1` 等节点组。约 8 秒的配套短片从花草间穿过，供对照效果；主课约 10:17，含节点操作。 |
 | 40 | `Chapter 6/3 Outline/outline_demo (2).blend` | 含 Suzanne、`lineart` 材质与几何节点组。 |
 | 41 | `Chapter 6/4 Particles/Scatering.blend` | 含 `Grass`、`Flowers`、`Leaves Rotation` 和 `WIND` 节点组。 |
 | 42 | `Chapter 6/5 Burn/paper_burn_final_demo.blend` | 含几何节点、位移节点组与动画动作，所在目录和文件名与纸片烧蚀演示对应。 |
 
-第二章、第七章未见对应的独立工程目录。第 13 节的车辆建模、第 23 节的手绘风景、第 37 节的花朵均有完整编号视频，专属源工程未确认。可用视频内操作和画面回查。
+第二章、第七章未见对应的独立工程目录。第 13 节的车辆建模、第 23 节的手绘风景均有完整编号视频，专属源工程未确认。可用视频内操作和画面回查。
 
 ## 额外素材包
 
