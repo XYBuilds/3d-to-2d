@@ -31,33 +31,35 @@
 
 ## 逐课对照
 
+文件名链接打开对应的英文笔记，笔记内附原片时间和本次提取凭据。已通过独立场景验证的方法见[制作方法与安装说明](../README.md)。
+
 英文名取自片头，中文名概括实际内容。第 37 节采用画面描述。时长四舍五入至秒。讲解和另录的完整操作演示各占一行，便于按需回查。第 22 节标作额外章节，也收录在编号主课中。
 
 ### 第一章 · 基础与动画
 
 | 英语原片 | 时长 | 学习内容 | 片头或原片定位 |
 |---|---:|---|---|
-| `1.mp4` | 4:24 | 下载与配置 Blender | Download and Setup |
-| `2.mp4` | 3:37 | 顶部菜单 | Top bar |
-| `3.mp4` | 4:52 | 视图导航 | Navigation |
-| `4.mp4` | 2:18 | 启用扩展 | Addons |
-| `5.mp4` | 3:00 | 工作区 | Workspaces |
-| `6.mp4` | 10:31 | 属性面板与渲染设置 | Properties |
-| `7.mp4` | 5:29 | 常用工具与快捷键 | Tools |
-| `8.mp4` | 11:45 | 时间线与动画工具 | Animation tools |
-| `9.mp4` | 5:18 | 动画原理 | Animation Principles。05:00 起讲带尾小球和手部运动弧线练习 |
-| `10.mp4` | 8:59 | 弹跳球演示 | Animation Principles (demo)。00:00 对照向前弹跳和多层台阶，06:37 起展示结果 |
+| [1.mp4](lessons/01/README.md) | 4:24 | 下载与配置 Blender | Download and Setup |
+| [2.mp4](lessons/02/README.md) | 3:37 | 顶部菜单 | Top bar |
+| [3.mp4](lessons/03/README.md) | 4:52 | 视图导航 | Navigation |
+| [4.mp4](lessons/04/README.md) | 2:18 | 启用扩展 | Addons |
+| [5.mp4](lessons/05/README.md) | 3:00 | 工作区 | Workspaces |
+| [6.mp4](lessons/06/README.md) | 10:31 | 属性面板与渲染设置 | Properties |
+| [7.mp4](lessons/07/README.md) | 5:29 | 常用工具与快捷键 | Tools |
+| [8.mp4](lessons/08/README.md) | 11:45 | 时间线与动画工具 | Animation tools |
+| [9.mp4](lessons/09/README.md) | 5:18 | 动画原理 | Animation Principles。05:00 起讲带尾小球和手部运动弧线练习 |
+| [10.mp4](lessons/10/README.md) | 8:59 | 弹跳球演示 | Animation Principles (demo)。00:00 对照向前弹跳和多层台阶，06:37 起展示结果 |
 
 ### 第二章 · 制作流程与镜头
 
 | 英语原片 | 时长 | 学习内容 | 片头或原片定位 |
 |---|---:|---|---|
-| `11.mp4` | 3:27 | 制作流程 | Pipelines。草图、分层、投影与最终输出 |
-| `12.mp4` | 8:17 | 多边形建模 | Modeling |
-| `13.mp4` | 7:33 | 车辆建模演示 | Modeling (demo)。用侧面参考图建立车体 |
-| `14.mp4` | 4:15 | 资产浏览器与模型导入导出 | Asset Browser |
-| `15.mp4` | 6:46 | 分层插画制作流程 | Simple PipeLine |
-| `16.mp4` | 2:07 | 相机动画 | Camera animation。在分层风景中移动镜头 |
+| [11.mp4](lessons/11/README.md) | 3:27 | 制作流程 | Pipelines。草图、分层、投影与最终输出 |
+| [12.mp4](lessons/12/README.md) | 8:17 | 多边形建模 | Modeling |
+| [13.mp4](lessons/13/README.md) | 7:33 | 车辆建模演示 | Modeling (demo)。用侧面参考图建立车体 |
+| [14.mp4](lessons/14/README.md) | 4:15 | 资产浏览器与模型导入导出 | Asset Browser |
+| [15.mp4](lessons/15/README.md) | 6:46 | 分层插画制作流程 | Simple PipeLine |
+| [16.mp4](lessons/16/README.md) | 2:07 | 相机动画 | Camera animation。在分层风景中移动镜头 |
 
 ### 第三章 · 材质、投影与手绘
 
@@ -76,7 +78,7 @@
 | 英语原片 | 时长 | 学习内容 | 片头或原片定位 |
 |---|---:|---|---|
 | `24.mp4` | 4:57 | 程序化着色与特效导论 | INTRO。开场列出卡通材质、水、火与云 |
-| `25.mp4` | 1:42 | 风格化着色器示例 | Style shaders |
+| [25.mp4](lessons/25/README.md) | 1:42 | 风格化着色器示例 | Style shaders |
 | `26.mp4` | 7:40 | 水材质 | WATER |
 | `27.mp4` | 4:56 | 着色器火焰 | FIRE。03:03 展示球面火焰 |
 | `28.mp4` | 7:20 | 火苗造型与动画 | Flame。00:44 重塑球体，06:49 画面显示分层火苗 |
@@ -109,11 +111,11 @@
 
 | 英语原片 | 时长 | 学习内容 | 片头或原片定位 |
 |---|---:|---|---|
-| `43.mp4` | 2:46 | 常见故障 | BUGS |
-| `44.mp4` | 3:55 | 场景渲染 | Render |
-| `45.mp4` | 8:01 | 合成 | COMPOSITING。演示 Eevee 与实时合成 |
-| `46.mp4` | 1:43 | 运动模糊与后期效果 | Motion Blur。片头亦提到景深和色彩管理 |
-| `47.mp4` | 3:53 | 渲染序列剪辑与输出 | CAPCUT。00:23 导入序列，03:36 竖屏剪辑 |
+| [43.mp4](lessons/43/README.md) | 2:46 | 常见故障 | BUGS |
+| [44.mp4](lessons/44/README.md) | 3:55 | 场景渲染 | Render |
+| [45.mp4](lessons/45/README.md) | 8:01 | 合成 | COMPOSITING。演示 Eevee 与实时合成 |
+| [46.mp4](lessons/46/README.md) | 1:43 | 运动模糊与后期效果 | Motion Blur。片头亦提到景深和色彩管理 |
+| [47.mp4](lessons/47/README.md) | 3:53 | 渲染序列剪辑与输出 | CAPCUT。00:23 导入序列，03:36 竖屏剪辑 |
 
 ## 配套练习与演示工程
 
