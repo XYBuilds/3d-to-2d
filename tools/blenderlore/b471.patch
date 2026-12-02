@@ -67,7 +67,7 @@ index 805af6a..166e57a 100755
      if provider == "api" and (
          not DEFAULT_SECRET.is_file() or DEFAULT_SECRET.stat().st_mode & 0o077
 diff --git a/skills/blender-pipeline/generation/scripts/run_video_strict_replay.py b/skills/blender-pipeline/generation/scripts/run_video_strict_replay.py
-index 0f04922..2d5d612 100755
+index 0f04922..a487432 100755
 --- a/skills/blender-pipeline/generation/scripts/run_video_strict_replay.py
 +++ b/skills/blender-pipeline/generation/scripts/run_video_strict_replay.py
 @@ -46,7 +46,7 @@ ENDPOINT = os.environ.get(
@@ -79,6 +79,29 @@ index 0f04922..2d5d612 100755
  BLENDER = Path(
      os.environ.get("BLENDER_PIPELINE_BLENDER") or shutil.which("blender") or "blender"
  )
+@@ -3496,11 +3496,20 @@ def process(video_dir: Path) -> dict[str, Any]:
+         },
+         attachments=source_attachments,
+     )
+-    repair = ""
++    repair = os.environ.get("B471_INITIAL_REPLAY_REPAIR", "")
+     max_attempt = int(os.environ.get("BLENDER_PIPELINE_REPAIR_ATTEMPTS", "2"))
+     try:
+         for attempt in range(max_attempt + 1):
+-            generated = request_code(video_dir, out_dir, repair)
++            try:
++                generated = request_code(video_dir, out_dir, repair)
++            except GeneratedCodeSafetyError as exc:
++                (out_dir / f"rejected_attempt_{attempt}.txt").write_text(str(exc), encoding="utf-8")
++                if attempt >= max_attempt:
++                    raise
++                repair = ("The generated script was rejected before Blender ran. "
++                          f"The validator reported {exc}. Omit the rejected operation. "
++                          "Leave image texture extension at its default. Regenerate under all original constraints.")
++                continue
+             generated_attachment = trajectory.store_bytes(
+                 generated.encode("utf-8"),
+                 name=f"generated_code_attempt_{attempt}.py",
 diff --git a/skills/blender-pipeline/reproduction/scripts/launch_video2blender_reproduction.py b/skills/blender-pipeline/reproduction/scripts/launch_video2blender_reproduction.py
 index 3c740e8..4ca3823 100755
 --- a/skills/blender-pipeline/reproduction/scripts/launch_video2blender_reproduction.py

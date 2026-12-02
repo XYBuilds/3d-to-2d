@@ -18,6 +18,14 @@ The commands assume this repository's checkout is named `3d-to-2d`. Use an absol
 
 ## Supply the original and its narration
 
+In an environment with faster-whisper and the Hugging Face CLI installed, download the pinned model into your private workspace and transcribe one original. For CUDA, add `--device cuda` with the required CUDA runtime available. CPU mode uses int8. Cues ending after the audio duration are clipped to that duration and their original end times are recorded.
+
+```sh
+hf download Systran/faster-whisper-small.en --revision d1d751a5f8271d482d14ca55d9e2deeebbae577f --local-dir /private/small.en
+python tools/blenderlore/transcribe.py --model-dir /private/small.en --video /private/B471/25.mp4 --output /private/asr/25.json
+```
+
+
 Use the numbered file directly inside the B471 English course folder. Prepare timed speech recognition from that file with the explicit language `en` and transcription mode. The pilot used faster-whisper with `Systran/faster-whisper-small.en`. The run evidence records its revision, decoding options and digest. Save the private UTF-8 transcript JSON in this form. An ASR result with no usable speech can carry an empty `segments` list. For sparsely narrated demonstrations, pass `--speech-note` with the observed extent of reliable speech. The extractor receives this note along with the individual timed cues.
 
 ```json
