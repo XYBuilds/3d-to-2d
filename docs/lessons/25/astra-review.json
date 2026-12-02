@@ -117,5 +117,101 @@
     }
   ],
   "private_asr_sha256": "9ad6e5b556a99efffb2f46781ea61697cd6d88d443647f458457a4a8b9960076",
-  "fixture_sha256": "641ee83212d6e24df750d5805b5d890750ec81fa40f52248b914c7eabe13ca9e"
+  "fixture_sha256": "641ee83212d6e24df750d5805b5d890750ec81fa40f52248b914c7eabe13ca9e",
+  "verified_editorial_replay": {
+    "base_commit": "696946b11176730501c09e4e5cd2895f62a0f95e",
+    "base_note_sha256_lf": "4ecb824d8cf9e1116ae0be280b02aefdd3ceec6e6b83fb26fd7874aaf87779bd",
+    "source_frame_indices": [
+      336,
+      576,
+      672,
+      840,
+      912,
+      984,
+      1080,
+      1536
+    ],
+    "sol_amendments": {
+      "session_id": "01a23817-5d84-78a1-89d5-53844094d8a0",
+      "turn_id": "01a23817-7be4-7e30-82a5-d5064770915b",
+      "actual_turn_model": "gpt-6.2-sol",
+      "reasoning_effort": "high",
+      "prompt_sha256_utf8": "ba811b3f8d716c4fc71f470ac7526a3ef3d2fd66fedd876c939acdfea32645b8",
+      "response_sha256_utf8": "cc269c4fb7631050c23932447641ad16f001534625ede393f0576742da2b51dd",
+      "completion": "turn.completed",
+      "response": [
+        {
+          "line": 3,
+          "replacement": "**Pause at 00:38 to trace the normal branch.** At 00:59–01:05, the instructor attributes streaks and roughness at the light–shadow boundary to this blend.",
+          "reason": "The 00:38 frame shows Geometry Normal and Noise Texture feeding Linear Light. Immediately after naming that blend mode, the instructor describes streaks and roughness in the light–shadow transition."
+        },
+        {
+          "line": 5,
+          "replacement": "The B471 English original is `25.mp4`, Chapter 4, lecture 2. In Blender 3.6.0, the instructor inspects the existing `Shaders_style_2.blend` gallery. The local companion inventory places it under `Chapter 4 VFX/Files/`. Select the object `leaf` and inspect its material `leafs` in the Shading workspace. The separate replay fixture `start.blend` opens with the mesh `Sphere`, the camera `Camera`, and the light `Area`. Blender reports zero materials in that fixture.",
+          "reason": "The frames show the gallery filename and Blender version, and the Shading workspace at 00:41 shows `leaf` selected with `leafs` active. The original note supplies the companion path. The amendment identifies `start.blend` as the replay fixture, and the fixture inventory confirms the three named objects, their types, and the empty materials list."
+        },
+        {
+          "line": 12,
+          "replacement": "| 00:16–00:26 | At 00:24, trace `Principled BSDF` output `BSDF` to `Shader to RGB` input `Shader`. Its `Color` output drives `Color Ramp` input `Fac`. The ramp's `Color` enters `Overlay` at `Color1`. At 01:04 the wider graph shows the downstream opacity-mask and transparent-shader branch. |",
+          "reason": "The 00:24 close-up shows the three socket connections. The wider 01:04 frame shows the opacity image and Transparent BSDF wired into the downstream Mix Shader."
+        },
+        {
+          "line": 15,
+          "replacement": "| 00:41–00:59 | Watch the intermediate previews. At 00:41 Material Properties shows `Geometry` output `Position` as the surface. At 00:45 it shows `Linear Light` with the geometry normal and noise as inputs. Trace the production wiring at 00:38, then listen to the mix explanation at 00:50–00:59. |",
+          "reason": "Material Properties shows `Geometry | Position` at 00:41 and `Linear Light` with `Geometry | Normal` and `Noise Texture` at 00:45. The 00:38 frame shows the Voronoi Position output connected to Principled BSDF Normal, and the narration explains the mix from 00:50.48 to 00:59.36."
+        },
+        {
+          "line": 36,
+          "replacement": "[Astra recheck of this note](astra-review.md) · [Decoded-frame checks and corrections](source-check.md) · [Fresh extraction and replay evidence](run.json) · [Pipeline-generated study note](generated-note.md) · [Replay result and review](replay.md)",
+          "reason": "The amendment supplies `astra-review.md` as the recheck target and preserves all four existing links. The target is supplied editorial metadata, and its contents were not independently verified."
+        }
+      ]
+    },
+    "applied_note_sha256_lf": "2efb4d0e4ca7d36a23f83a1afa966fd1467bfb2e2c388351c954c5d7864b8d04",
+    "astra_recheck": {
+      "session_id": "01a23818-22c3-7992-befa-391193bcad21",
+      "turn_id": "01a23818-290f-7ae2-92a9-896cf3ff62b9",
+      "actual_turn_model": "gpt-6.2-astra",
+      "reasoning_effort": "high",
+      "prompt_sha256_utf8": "401ab0347f79eebcb6decb1f1e6d5dfd6aca572bfa0d4625a8ee5c99324672f2",
+      "response_sha256_utf8": "0c4cb2867962d2657acbcfd5b07374293ce0979ca630aba215459a28a917213e",
+      "completion": "turn.completed",
+      "response": "1. **Supported — gallery and fixture.** In the opening paragraph and the `00:00–00:16` row, the distinction holds. At 00:14 the title bar shows `Shaders_style_2.blend`, the viewport shows the gallery spheres, and `mat_6` is selected in the Outliner even though the Asset Browser shows `leafs`. At 00:24 the shader breadcrumb identifies object `leaf` and material `leafs`. The supplied companion inventory confirms the gallery’s `Chapter 4 VFX/Files/` location. The separate fixture inspection lists `Sphere` (mesh), `Camera` (camera), `Area` (light), and zero materials. No edit needed.\n\n2. **Supported — the two Voronoi nodes and the restored previews.** The `00:26–00:59` rows and values table match the wiring. At 00:28 the base-color Voronoi reads `4D`, `F1`, `Euclidean`, `W` 0.000, `Scale` 607.600. Its `Distance` feeds `Mix → Color1`, the linear gradient’s `Color` feeds `Color2`, and the mix at 0.850 feeds `Base Color`. At 00:35 and 00:38, `Geometry → Normal` and `Noise Texture → Color` feed `Linear Light` inputs `Color1` and `Color2`. Its factor is 0.942 with `Clamp` off. Its output feeds the second Voronoi’s `Vector`. That node reads `4D`, `F1`, `Minkowski`, `W` −0.100, `Scale` 2.300, `Exponent` 0.500, and its readable `Position` output feeds the BSDF’s `Normal`. The noise settings `3D`, 4.700 scale, 15.000 detail and 0.000 distortion are legible. Preserve the note’s qualification on the clipped noise and Voronoi field labels beside 0.500 and 1.000. **At 00:41 (frame 984), Surface reads `Geometry | Position`. At 00:45 (frame 1080), Surface reads `Linear Light`, with `Geometry | Normal` and `Noise Texture` as inputs.** No edit needed.\n\n3. **Qualified — boundary appearance and rock test.** The opening callout correctly attributes streaks and roughness to the instructor’s 00:59–01:05 narration. In the `00:59–01:09` row, the 01:04 frame supports the painted-color preview: the selected sphere is pink-purple and Surface reads `Mix`. It provides no enabled/bypassed comparison from which to judge the normal branch’s contribution. “Taking the effect to another object” correctly presents varying one ramp boundary on a rock as a proposed test. No boundary or test edit is needed. One adjacent phrase exceeds the supplied evidence: the 01:05–01:09 cue identifies emission textures without establishing that they produce brush marks. Replace that row’s last sentence with “The instructor then mentions textures added to the emissive part of the material.”\n\n4. **Supported — node names and socket direction.** In the `00:16–00:26` row, the visible 00:24 labels resolve the garbled 00:18 cue. `Principled BSDF` output `BSDF` feeds `Shader to RGB` input `Shader`. Its `Color` output feeds `Color Ramp` input `Fac`, and the ramp’s `Color` feeds `Overlay` input `Color1`. The values row also correctly records `B-Spline`, selected stop `Pos` 0.329, and `Overlay` factor 0.500 with `Clamp` enabled. The other stops’ numeric positions are unverified. No edit needed."
+    }
+  },
+  "final_emission_revision": {
+    "previous_note_sha256_lf": "2efb4d0e4ca7d36a23f83a1afa966fd1467bfb2e2c388351c954c5d7864b8d04",
+    "final_note_sha256_lf": "13c22cd7d764bc82c65b335fccb5527bb92d9d1ac1ada9974d0282eb87ab73e8",
+    "source_frame_indices": [
+      336,
+      576,
+      672,
+      840,
+      912,
+      984,
+      1080,
+      1536
+    ],
+    "english_cues": "The reviewer received the complete timed English ASR for the original identified above.",
+    "sol_revision": {
+      "session_id": "01a2381c-e189-71a0-9039-50e129a28f85",
+      "turn_id": "01a2381c-e848-7b00-abfb-13e27477c0ad",
+      "actual_turn_model": "gpt-6.2-sol",
+      "reasoning_effort": "high",
+      "prompt_sha256_utf8": "8b80c8b6d14bffecfcc29a136c83c0eb2fc7d6431251246bc6be3aa6a261096f",
+      "response_sha256_utf8": "fbee5c9f2e9ad6862bf876f5036083ef11093315c59118e44075adbd867d1ba0",
+      "completion": "turn.completed",
+      "response": "| 00:59–01:09 | Listen for the description of streaks in the light–shadow transition. At 01:04, the pink-purple sphere is selected while Material Properties shows `Mix` as `Surface`. This frame shows a painted color preview. To evaluate the normal branch itself, restore the complete shader and compare it under the same light and camera. The instructor then mentions textures added to the emissive part of the material. |"
+    },
+    "astra_recheck": {
+      "session_id": "01a2381e-69de-73a0-94c0-8a6628378b33",
+      "turn_id": "01a2381e-7009-7293-943e-61d173e8340b",
+      "actual_turn_model": "gpt-6.2-astra",
+      "reasoning_effort": "high",
+      "prompt_sha256_utf8": "e5afb309e0c54cbaecd79d8d89958a56cbc75d101ce3c1d74b314f8bc10e1468",
+      "response_sha256_utf8": "a4df90cdee8e9b179004a0818ff7d5c34fc9bdc7a51a2a1b184f3572bceb126d",
+      "completion": "turn.completed",
+      "response": "1. **Supported · 00:14, 00:41.** At 00:14, `Shaders_style_2.blend` shows the instructor’s sphere gallery with `mat_6` active. At 00:41, `leaf` is selected with material `leafs`. The separate inventory verifies `Chapter 4 VFX/Files/Shaders_style_2.blend`, and the fixture check verifies `Sphere` (mesh), `Camera` (camera), `Area` (light), and zero materials.\n2. **Supported · 00:28, 00:35, 00:38.** The base-color Voronoi uses `Euclidean`, `W` 0.000 and `Scale` 607.600. Its `Distance` feeds the color mix. The normal-branch Voronoi uses `Minkowski`, `W` −0.100 and `Scale` 2.300. It receives the `Linear Light` blend (`Fac` 0.942) and sends `Position` to the BSDF’s `Normal`. The listed values agree with the frames. The two clipped labels limit what can be transcribed, and the note correctly reports their visible values, 0.500 and 1.000.\n3. **Supported · 00:41, 00:45, 00:59–01:05, 01:04.** Material Properties identifies the three preview surfaces in order as `Geometry | Position`, `Linear Light`, and `Mix`. At 01:04, the pink-purple sphere shows the painted color preview. The instructor’s narration supplies the claim about streaks and roughness. The rock shadow-width comparison is clearly a proposed test.\n4. **Supported · 00:24.** The visible sockets resolve the cue’s garbled node names and confirm all three links in order. `Principled BSDF.BSDF` → `Shader to RGB.Shader`, `Shader to RGB.Color` → `Color Ramp.Fac`, and `Color Ramp.Color` → `Overlay.Color1`.\n5. **Supported · 00:59–01:09.** At 01:05.40–01:09.68, the instructor says they added textures to the emissive node. The revised final sentence accurately attributes that statement to the instructor. The brush-stroke description begins in the following cue.\n\n**Final release approved for all five scoped items.**"
+    }
+  }
 }
