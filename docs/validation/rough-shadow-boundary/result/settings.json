@@ -1,0 +1,1037 @@
+{
+  "source": {
+    "source": "GameRock.blend",
+    "object": "Talus",
+    "material": "Lichen slate",
+    "mesh": {
+      "name": "Talus ridge mesh",
+      "vertices": 642,
+      "faces": 1280,
+      "sha256": "f0ad6f148d7726f4d8cc71d4485d0b815ba13b008483c14f3d326f2d3ec84aa6",
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "frame": 1,
+    "engine": "BLENDER_EEVEE",
+    "camera": {
+      "name": "Asset camera",
+      "type": "ORTHO",
+      "matrix_world": [
+        [
+          0.894427,
+          -0.148417,
+          0.421868,
+          3.0
+        ],
+        [
+          0.447214,
+          0.296833,
+          -0.843736,
+          -6.0
+        ],
+        [
+          0.0,
+          0.943325,
+          0.331869,
+          2.4
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "ortho_scale": 3.25,
+      "lens_mm": 50.0,
+      "shift": [
+        0.0,
+        0.0
+      ]
+    },
+    "lights": [
+      {
+        "object": "Key sun",
+        "type": "SUN",
+        "angle_radians": 0.20944,
+        "energy": 3.5,
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "matrix_world": [
+          [
+            0.6,
+            0.516145,
+            -0.611224,
+            0.0
+          ],
+          [
+            -0.8,
+            0.387109,
+            -0.458418,
+            0.0
+          ],
+          [
+            -0.0,
+            0.76403,
+            0.645181,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    ],
+    "world": {
+      "name": "Overcast",
+      "color": [
+        0.19,
+        0.24,
+        0.32,
+        1.0
+      ],
+      "strength": 0.18
+    },
+    "render": {
+      "resolution": [
+        512,
+        384
+      ],
+      "percentage": 100,
+      "pixel_aspect": [
+        1.0,
+        1.0
+      ],
+      "transparent": true,
+      "format": "PNG",
+      "channels": "RGBA",
+      "depth": "8"
+    },
+    "display": {
+      "device": "sRGB",
+      "view": "Standard",
+      "look": "None",
+      "exposure": 0.0,
+      "gamma": 1.0
+    },
+    "texture": {
+      "coordinates": "Generated",
+      "mapping_type": "POINT",
+      "mapping": {
+        "Location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "pigment_scale": 7.5
+    },
+    "ramp": {
+      "interpolation": "CONSTANT",
+      "stops": [
+        [
+          0.0,
+          [
+            0.074,
+            0.115,
+            0.133,
+            1.0
+          ]
+        ],
+        [
+          0.32,
+          [
+            0.41,
+            0.49,
+            0.4,
+            1.0
+          ]
+        ]
+      ]
+    },
+    "source_sha256": "86150984b5bc78eb03f3658b4716ff8e6f64ddaf33b5b8e09a0beab9a8d00f72"
+  },
+  "settings": {
+    "noise_scale": 4.7,
+    "noise_detail": 15.0,
+    "noise_roughness": 0.5,
+    "noise_distortion": 0,
+    "linear_light_fac": 0.48,
+    "voronoi_w": -0.1,
+    "voronoi_scale": 2.3,
+    "voronoi_exponent": 0.5,
+    "voronoi_randomness": 1.0,
+    "bright_stop": 0.46,
+    "source_sha256": "86150984b5bc78eb03f3658b4716ff8e6f64ddaf33b5b8e09a0beab9a8d00f72"
+  },
+  "destination": "art/talus",
+  "confirmations": [
+    {
+      "id": "P01",
+      "name": "Visual goal",
+      "value": "Apply a rough light\u2013shadow boundary, then compare at the selected dark width",
+      "source": "method proposal",
+      "key": null,
+      "approved": "Apply a rough light\u2013shadow boundary, then compare at the selected dark width"
+    },
+    {
+      "id": "P02",
+      "name": "Input blend",
+      "value": "GameRock.blend",
+      "source": "project",
+      "key": null,
+      "approved": "GameRock.blend"
+    },
+    {
+      "id": "P03",
+      "name": "Selected object",
+      "value": "Talus",
+      "source": "project",
+      "key": null,
+      "approved": "Talus"
+    },
+    {
+      "id": "P04",
+      "name": "Material",
+      "value": "Lichen slate",
+      "source": "project",
+      "key": null,
+      "approved": "Lichen slate"
+    },
+    {
+      "id": "P05",
+      "name": "Retain mesh geometry",
+      "value": "Talus ridge mesh",
+      "source": "project",
+      "key": null,
+      "approved": "Talus ridge mesh"
+    },
+    {
+      "id": "P06",
+      "name": "Retain object transform",
+      "value": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "project",
+      "key": null,
+      "approved": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "P07",
+      "name": "Frame",
+      "value": 1,
+      "source": "project",
+      "key": null,
+      "approved": 1
+    },
+    {
+      "id": "P08",
+      "name": "Engine",
+      "value": "BLENDER_EEVEE",
+      "source": "project",
+      "key": null,
+      "approved": "BLENDER_EEVEE"
+    },
+    {
+      "id": "P09",
+      "name": "Camera name",
+      "value": "Asset camera",
+      "source": "project",
+      "key": null,
+      "approved": "Asset camera"
+    },
+    {
+      "id": "P10",
+      "name": "Camera type",
+      "value": "ORTHO",
+      "source": "project",
+      "key": null,
+      "approved": "ORTHO"
+    },
+    {
+      "id": "P11",
+      "name": "Camera matrix_world",
+      "value": [
+        [
+          0.894427,
+          -0.148417,
+          0.421868,
+          3.0
+        ],
+        [
+          0.447214,
+          0.296833,
+          -0.843736,
+          -6.0
+        ],
+        [
+          0.0,
+          0.943325,
+          0.331869,
+          2.4
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "project",
+      "key": null,
+      "approved": [
+        [
+          0.894427,
+          -0.148417,
+          0.421868,
+          3.0
+        ],
+        [
+          0.447214,
+          0.296833,
+          -0.843736,
+          -6.0
+        ],
+        [
+          0.0,
+          0.943325,
+          0.331869,
+          2.4
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "P12",
+      "name": "Camera ortho_scale",
+      "value": 3.25,
+      "source": "project",
+      "key": null,
+      "approved": 3.25
+    },
+    {
+      "id": "P13",
+      "name": "Camera lens_mm",
+      "value": 50.0,
+      "source": "project",
+      "key": null,
+      "approved": 50.0
+    },
+    {
+      "id": "P14",
+      "name": "Camera shift",
+      "value": [
+        0.0,
+        0.0
+      ],
+      "source": "project",
+      "key": null,
+      "approved": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "P15",
+      "name": "Key sun: object",
+      "value": "Key sun",
+      "source": "project; proposed to retain",
+      "key": null,
+      "approved": "Key sun"
+    },
+    {
+      "id": "P16",
+      "name": "Key sun: type",
+      "value": "SUN",
+      "source": "project; proposed to retain",
+      "key": null,
+      "approved": "SUN"
+    },
+    {
+      "id": "P17",
+      "name": "Key sun: angle_radians",
+      "value": 0.20944,
+      "source": "project; proposed to retain",
+      "key": null,
+      "approved": 0.20944
+    },
+    {
+      "id": "P18",
+      "name": "Key sun: energy",
+      "value": 3.5,
+      "source": "project; proposed to retain",
+      "key": null,
+      "approved": 3.5
+    },
+    {
+      "id": "P19",
+      "name": "Key sun: color",
+      "value": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "source": "project; proposed to retain",
+      "key": null,
+      "approved": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "P20",
+      "name": "Key sun: matrix_world",
+      "value": [
+        [
+          0.6,
+          0.516145,
+          -0.611224,
+          0.0
+        ],
+        [
+          -0.8,
+          0.387109,
+          -0.458418,
+          0.0
+        ],
+        [
+          -0.0,
+          0.76403,
+          0.645181,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "project; proposed to retain",
+      "key": null,
+      "approved": [
+        [
+          0.6,
+          0.516145,
+          -0.611224,
+          0.0
+        ],
+        [
+          -0.8,
+          0.387109,
+          -0.458418,
+          0.0
+        ],
+        [
+          -0.0,
+          0.76403,
+          0.645181,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "P21",
+      "name": "World name",
+      "value": "Overcast",
+      "source": "project; proposed to retain",
+      "key": null,
+      "approved": "Overcast"
+    },
+    {
+      "id": "P22",
+      "name": "World color",
+      "value": [
+        0.19,
+        0.24,
+        0.32,
+        1.0
+      ],
+      "source": "project; proposed to retain",
+      "key": null,
+      "approved": [
+        0.19,
+        0.24,
+        0.32,
+        1.0
+      ]
+    },
+    {
+      "id": "P23",
+      "name": "World strength",
+      "value": 0.18,
+      "source": "project; proposed to retain",
+      "key": null,
+      "approved": 0.18
+    },
+    {
+      "id": "P24",
+      "name": "Render resolution",
+      "value": [
+        512,
+        384
+      ],
+      "source": "project",
+      "key": null,
+      "approved": [
+        512,
+        384
+      ]
+    },
+    {
+      "id": "P25",
+      "name": "Render percentage",
+      "value": 100,
+      "source": "project",
+      "key": null,
+      "approved": 100
+    },
+    {
+      "id": "P26",
+      "name": "Render pixel_aspect",
+      "value": [
+        1.0,
+        1.0
+      ],
+      "source": "project",
+      "key": null,
+      "approved": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "P27",
+      "name": "Render transparent",
+      "value": true,
+      "source": "project",
+      "key": null,
+      "approved": true
+    },
+    {
+      "id": "P28",
+      "name": "Render format",
+      "value": "PNG",
+      "source": "project",
+      "key": null,
+      "approved": "PNG"
+    },
+    {
+      "id": "P29",
+      "name": "Render channels",
+      "value": "RGBA",
+      "source": "project",
+      "key": null,
+      "approved": "RGBA"
+    },
+    {
+      "id": "P30",
+      "name": "Render depth",
+      "value": "8",
+      "source": "project",
+      "key": null,
+      "approved": "8"
+    },
+    {
+      "id": "P31",
+      "name": "Display device",
+      "value": "sRGB",
+      "source": "project",
+      "key": null,
+      "approved": "sRGB"
+    },
+    {
+      "id": "P32",
+      "name": "Display view",
+      "value": "Standard",
+      "source": "project",
+      "key": null,
+      "approved": "Standard"
+    },
+    {
+      "id": "P33",
+      "name": "Display look",
+      "value": "None",
+      "source": "project",
+      "key": null,
+      "approved": "None"
+    },
+    {
+      "id": "P34",
+      "name": "Display exposure",
+      "value": 0.0,
+      "source": "project",
+      "key": null,
+      "approved": 0.0
+    },
+    {
+      "id": "P35",
+      "name": "Display gamma",
+      "value": 1.0,
+      "source": "project",
+      "key": null,
+      "approved": 1.0
+    },
+    {
+      "id": "P36",
+      "name": "Texture coordinates",
+      "value": "Generated",
+      "source": "project",
+      "key": null,
+      "approved": "Generated"
+    },
+    {
+      "id": "P37",
+      "name": "Mapping type",
+      "value": "POINT",
+      "source": "project",
+      "key": null,
+      "approved": "POINT"
+    },
+    {
+      "id": "P38",
+      "name": "Mapping Location",
+      "value": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "project; proposed to retain",
+      "key": null,
+      "approved": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "P39",
+      "name": "Mapping Rotation",
+      "value": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "project; proposed to retain",
+      "key": null,
+      "approved": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "P40",
+      "name": "Mapping Scale",
+      "value": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "source": "project; proposed to retain",
+      "key": null,
+      "approved": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "P41",
+      "name": "Pigment Noise Texture Scale",
+      "value": 7.5,
+      "source": "project; proposed to retain",
+      "key": null,
+      "approved": 7.5
+    },
+    {
+      "id": "P42",
+      "name": "Lighting ramp interpolation",
+      "value": "CONSTANT",
+      "source": "project",
+      "key": null,
+      "approved": "CONSTANT"
+    },
+    {
+      "id": "P43",
+      "name": "Dark stop original position",
+      "value": 0.0,
+      "source": "project",
+      "key": null,
+      "approved": 0.0
+    },
+    {
+      "id": "P44",
+      "name": "Dark stop color",
+      "value": [
+        0.074,
+        0.115,
+        0.133,
+        1.0
+      ],
+      "source": "project",
+      "key": null,
+      "approved": [
+        0.074,
+        0.115,
+        0.133,
+        1.0
+      ]
+    },
+    {
+      "id": "P45",
+      "name": "Bright stop original position",
+      "value": 0.32,
+      "source": "project",
+      "key": null,
+      "approved": 0.32
+    },
+    {
+      "id": "P46",
+      "name": "Bright stop color",
+      "value": [
+        0.41,
+        0.49,
+        0.4,
+        1.0
+      ],
+      "source": "project",
+      "key": null,
+      "approved": [
+        0.41,
+        0.49,
+        0.4,
+        1.0
+      ]
+    },
+    {
+      "id": "P47",
+      "name": "Noise dimensions",
+      "value": "3D",
+      "source": "sphere at 00:38",
+      "key": null,
+      "approved": "3D"
+    },
+    {
+      "id": "P48",
+      "name": "Noise type",
+      "value": "fBM",
+      "source": "tested rock",
+      "key": null,
+      "approved": "fBM"
+    },
+    {
+      "id": "P49",
+      "name": "Noise Normalize",
+      "value": true,
+      "source": "tested rock",
+      "key": null,
+      "approved": true
+    },
+    {
+      "id": "P50",
+      "name": "Noise Lacunarity",
+      "value": 2,
+      "source": "tested rock",
+      "key": null,
+      "approved": 2
+    },
+    {
+      "id": "P51",
+      "name": "Noise Scale",
+      "value": 4.7,
+      "source": "sphere at 00:38",
+      "key": "noise_scale",
+      "approved": 4.7
+    },
+    {
+      "id": "P52",
+      "name": "Noise Detail",
+      "value": 15.0,
+      "source": "sphere at 00:38",
+      "key": "noise_detail",
+      "approved": 15.0
+    },
+    {
+      "id": "P53",
+      "name": "Noise Roughness",
+      "value": 0.5,
+      "source": "tested rock; sphere label clipped",
+      "key": "noise_roughness",
+      "approved": 0.5
+    },
+    {
+      "id": "P54",
+      "name": "Noise Distortion",
+      "value": 0,
+      "source": "sphere at 00:38",
+      "key": "noise_distortion",
+      "approved": 0
+    },
+    {
+      "id": "P55",
+      "name": "Mix mode",
+      "value": "Linear Light",
+      "source": "sphere at 00:38",
+      "key": null,
+      "approved": "Linear Light"
+    },
+    {
+      "id": "P56",
+      "name": "Clamp",
+      "value": false,
+      "source": "sphere at 00:38",
+      "key": null,
+      "approved": false
+    },
+    {
+      "id": "P57",
+      "name": "Linear Light Fac",
+      "value": 0.48,
+      "source": "tested rock",
+      "key": "linear_light_fac",
+      "approved": 0.48
+    },
+    {
+      "id": "P58",
+      "name": "Voronoi dimensions",
+      "value": "4D",
+      "source": "sphere at 00:38",
+      "key": null,
+      "approved": "4D"
+    },
+    {
+      "id": "P59",
+      "name": "Voronoi feature",
+      "value": "F1",
+      "source": "sphere at 00:38",
+      "key": null,
+      "approved": "F1"
+    },
+    {
+      "id": "P60",
+      "name": "Voronoi distance",
+      "value": "Minkowski",
+      "source": "sphere at 00:38",
+      "key": null,
+      "approved": "Minkowski"
+    },
+    {
+      "id": "P61",
+      "name": "Voronoi Normalize",
+      "value": false,
+      "source": "tested rock",
+      "key": null,
+      "approved": false
+    },
+    {
+      "id": "P62",
+      "name": "Voronoi Detail",
+      "value": 0,
+      "source": "tested rock",
+      "key": null,
+      "approved": 0
+    },
+    {
+      "id": "P63",
+      "name": "Voronoi W",
+      "value": -0.1,
+      "source": "sphere at 00:38",
+      "key": "voronoi_w",
+      "approved": -0.1
+    },
+    {
+      "id": "P64",
+      "name": "Voronoi Scale",
+      "value": 2.3,
+      "source": "sphere at 00:38",
+      "key": "voronoi_scale",
+      "approved": 2.3
+    },
+    {
+      "id": "P65",
+      "name": "Voronoi Exponent",
+      "value": 0.5,
+      "source": "sphere at 00:38",
+      "key": "voronoi_exponent",
+      "approved": 0.5
+    },
+    {
+      "id": "P66",
+      "name": "Voronoi Randomness",
+      "value": 1.0,
+      "source": "tested rock; sphere label clipped",
+      "key": "voronoi_randomness",
+      "approved": 1.0
+    },
+    {
+      "id": "P67",
+      "name": "Final bright stop",
+      "value": 0.44,
+      "source": "tested rock",
+      "key": "bright_stop",
+      "approved": 0.46
+    },
+    {
+      "id": "P68",
+      "name": "Create output",
+      "value": "smooth.png",
+      "source": "method output",
+      "key": null,
+      "approved": "smooth.png"
+    },
+    {
+      "id": "P69",
+      "name": "Create output",
+      "value": "rough-before.png",
+      "source": "method output",
+      "key": null,
+      "approved": "rough-before.png"
+    },
+    {
+      "id": "P70",
+      "name": "Create output",
+      "value": "rough-wide.png",
+      "source": "method output",
+      "key": null,
+      "approved": "rough-wide.png"
+    },
+    {
+      "id": "P71",
+      "name": "Create output",
+      "value": "Rock.blend",
+      "source": "method output",
+      "key": null,
+      "approved": "Rock.blend"
+    },
+    {
+      "id": "P72",
+      "name": "Create output",
+      "value": "settings.json",
+      "source": "method output",
+      "key": null,
+      "approved": "settings.json"
+    },
+    {
+      "id": "P73",
+      "name": "New project-relative output directory",
+      "value": null,
+      "source": "user must supply",
+      "key": "destination",
+      "approved": "art/talus"
+    }
+  ],
+  "final_bright_stop": 0.46,
+  "fixed_recipe": {
+    "noise": "3D fBM, Normalize on, Lacunarity 2",
+    "mix": "Linear Light, Clamp off",
+    "voronoi": "4D F1 Minkowski, Normalize off, Detail 0"
+  },
+  "outputs": [
+    "smooth.png",
+    "rough-before.png",
+    "rough-wide.png",
+    "Rock.blend",
+    "settings.json"
+  ]
+}

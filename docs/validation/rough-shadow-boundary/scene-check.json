@@ -1,0 +1,147 @@
+{
+  "invariants": {
+    "mesh": [
+      "Talus ridge mesh",
+      642,
+      1280,
+      "f0ad6f148d7726f4d8cc71d4485d0b815ba13b008483c14f3d326f2d3ec84aa6"
+    ],
+    "camera": [
+      "Asset camera",
+      [
+        [
+          0.894427,
+          -0.148417,
+          0.421868,
+          3.0
+        ],
+        [
+          0.447214,
+          0.296833,
+          -0.843736,
+          -6.0
+        ],
+        [
+          0.0,
+          0.943325,
+          0.331869,
+          2.4
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "ORTHO",
+      3.25
+    ],
+    "lights": [
+      "Key sun",
+      [
+        [
+          0.6,
+          0.516145,
+          -0.611224,
+          0.0
+        ],
+        [
+          -0.8,
+          0.387109,
+          -0.458418,
+          0.0
+        ],
+        [
+          -0.0,
+          0.76403,
+          0.645181,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      3.5,
+      [
+        1.0,
+        1.0,
+        1.0
+      ],
+      0.20944
+    ],
+    "world": [
+      "Overcast",
+      [
+        0.19,
+        0.24,
+        0.32,
+        1.0
+      ],
+      0.18
+    ],
+    "frame": 1,
+    "resolution": [
+      512,
+      384,
+      100
+    ],
+    "palette": [
+      [
+        0.074,
+        0.115,
+        0.133,
+        1.0
+      ],
+      [
+        0.41,
+        0.49,
+        0.4,
+        1.0
+      ]
+    ],
+    "pigment": [
+      7.5,
+      "Mapping"
+    ],
+    "mapping": [
+      "Generated",
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        1.0
+      ]
+    ],
+    "engine": "BLENDER_EEVEE",
+    "display": [
+      "Standard",
+      "None",
+      0.0,
+      1.0
+    ],
+    "external_files": []
+  },
+  "source_bright_stop": 0.32,
+  "final_bright_stop": 0.46,
+  "added_links": [
+    "Geometry.Normal -> Mix (Legacy).001.Color1",
+    "Mapping.Vector -> Noise Texture.001.Vector",
+    "Mix (Legacy).001.Color -> Voronoi Texture.Vector",
+    "Noise Texture.001.Color -> Mix (Legacy).001.Color2",
+    "Voronoi Texture.Position -> Principled BSDF.Normal"
+  ],
+  "output_render_path": "//rough-wide.png"
+}
