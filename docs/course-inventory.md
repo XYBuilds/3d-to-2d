@@ -91,10 +91,10 @@
 
 | 英语原片 | 时长 | 学习内容 | 片头或原片定位 |
 |---|---:|---|---|
-| `33.mp4` | 17:38 | Grease Pencil 入门 | Grease Pencil Intro |
-| `34.mp4` | 4:46 | Grease Pencil 笔刷与材质 | Brushes |
-| `35.mp4` | 9:01 | Grease Pencil 动画 | GP Animation |
-| `36.mp4` | 13:43 | Grease Pencil 转网格 | GP to MESH |
+| [33.mp4](lessons/33/README.md) | 17:38 | Grease Pencil 入门 | Grease Pencil Intro |
+| [34.mp4](lessons/34/README.md) | 4:46 | Grease Pencil 笔刷与材质 | Brushes |
+| [35.mp4](lessons/35/README.md) | 9:01 | Grease Pencil 动画 | GP Animation |
+| [36.mp4](lessons/36/README.md) | 13:43 | Grease Pencil 转网格 | GP to MESH |
 | [37.mp4](lessons/37/README.md) | 45:07 | 花朵绘制、建模与植被场景演示 | 画面描述名。04:30 花瓣轮廓，14:26 花瓣上色，27:58 整花，41:40 植被场景，45:06 相机构图 |
 
 ### 第六章 · 几何节点
