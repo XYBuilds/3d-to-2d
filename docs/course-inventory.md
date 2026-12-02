@@ -75,17 +75,19 @@
 
 ### 第四章 · 程序化材质与特效
 
+[按制作目标查找方法、工程交接与验证状态（英文）](lessons/procedural-materials-and-effects.md)
+
 | 英语原片 | 时长 | 学习内容 | 片头或原片定位 |
 |---|---:|---|---|
-| `24.mp4` | 4:57 | 程序化着色与特效导论 | INTRO。开场列出卡通材质、水、火与云 |
+| [24.mp4](lessons/24/README.md) | 4:57 | 程序化着色与特效导论 | INTRO。开场列出卡通材质、水、火与云 |
 | [25.mp4](lessons/25/README.md) | 1:42 | 风格化着色器示例 | Style shaders |
-| `26.mp4` | 7:40 | 水材质 | WATER |
-| `27.mp4` | 4:56 | 着色器火焰 | FIRE。03:03 展示球面火焰 |
-| `28.mp4` | 7:20 | 火苗造型与动画 | Flame。00:44 重塑球体，06:49 画面显示分层火苗 |
-| `29.mp4` | 2:17 | 云的制作方法 | CLOUDS |
-| `30.mp4` | 8:37 | 粒子系统与草地 | Particles。02:45 粒子和扰动，08:00 草丛交互 |
-| `31.mp4` | 4:28 | 体积效果 | Volumetric。00:26 用 Suzanne 演示体积，后段回到风景 |
-| `32.mp4` | 5:43 | 布料模拟与绑定 | Simulation and RIG。以旗帜或布料起步 |
+| [26.mp4](lessons/26/README.md) | 7:40 | 水材质 | WATER |
+| [27.mp4](lessons/27/README.md) | 4:56 | 着色器火焰 | FIRE。03:03 展示球面火焰 |
+| [28.mp4](lessons/28/README.md) | 7:20 | 火苗造型与动画 | Flame。00:44 重塑球体，06:49 画面显示分层火苗 |
+| [29.mp4](lessons/29/README.md) | 2:17 | 云的制作方法 | CLOUDS |
+| [30.mp4](lessons/30/README.md) | 8:37 | 粒子系统与草地 | Particles。02:45 粒子和扰动，08:00 草丛交互 |
+| [31.mp4](lessons/31/README.md) | 4:28 | 体积效果 | Volumetric。00:26 用 Suzanne 演示体积，后段回到风景 |
+| [32.mp4](lessons/32/README.md) | 5:43 | 布料模拟与绑定 | Simulation and RIG。以旗帜或布料起步 |
 
 ### 第五章 · Grease Pencil
 
@@ -125,12 +127,12 @@
 |---|---|---|
 | 9–10 | `Chapter 1 Base/Home_work/1_squash_Stretch_bouncing_ball_straight.blend`<br>`Chapter 1 Base/Home_work/1_squash_Stretch_bouncing_ball_go.blend`<br>`Chapter 1 Base/Home_work/1_squash_Stretch_bouncing_ball_different.blend` | 三份配套练习依次为原地弹跳、前进弹跳和多层台阶弹跳。前两份含 `ball_rig` 与挤压控制器，第三份含球体和一组台阶立方体。第 10 节开场直接对照后两种。第 9 节末另提带尾球和手的弧线，未找到同名专用工程。 |
 | 21、23 | `Chapter 3 Shaders/Brushes/brushes4_3.blend`<br>`Chapter 3 Shaders/Brushes/How to instal brushes_压制.mp4` | 同目录短片约 26 秒，00:08 打开首选项，00:16 设置文件路径，00:24 可见笔刷。文件包含笔刷、GPencil 对象，供纹理绘制和手绘使用。 |
-| 25 | `Chapter 4 VFX/Files/Shaders_style_2.blend` | 含多个编号材质球、玻璃与树叶材质，对应风格化材质展示。 |
-| 26 | `Chapter 4 VFX/Files/Water_beginer.blend` | 含平面、球体与 `water.002` 材质，吻合开场的水面与球。 |
-| 27、28 | `Chapter 4 VFX/Files/Fire.blend`<br>`Chapter 4 VFX/Files/flame_deno.blend` | 前者含 `Flame Driver` 与多组火焰对象，后者含 Sphere、GPencil 和笔刷材质。按两节所示技法对应，未核实讲师逐个打开的文件名。 |
-| 29、31 | `Chapter 4 VFX/Files/Cloud_fx.blend`<br>`Chapter 4 VFX/Cloud Generators/ProceduralCloudscapev0.2.blend`<br>`Chapter 4 VFX/Cloud Generators/Cloud Generators.docx` | 云工程含一组 Metaball，生成器含 `ProceduralCloudscape_v0.2` 与 `Mist` 节点组。文档给出免费与付费云工具参考。第 31 节另演示 Suzanne 体积。 |
-| 30 | `Chapter 4 VFX/Files/Grass.blend` | 含多组草、Turbulence 和动画数据，与本节约 08:00 的交互草地对应。第 41 节另有几何节点工程。 |
-| 第四章，具体课节待核实 | `Chapter 4 VFX/Files/Monkey'.blend` | 含 Suzanne、相机、灯光与线稿材质。第 31 节用 Suzanne 演示体积，第 40 节另有独立描边工程。仅凭共享模型不足以锁定此文件的具体课节。 |
+| 24、25 | `Chapter 4 VFX/Files/Shaders_style_2.blend` | 第 24 节 01:20 的材质库与第 25 节的工程名相同。含多个编号材质球、玻璃与树叶材质，对应风格化材质展示。 |
+| 26 | `Chapter 4 VFX/Files/Water_beginer.blend` | 00:25 标题栏与此文件名相同。工程含平面、球体与 `water.002`。03:50 已切到 `water.blend`，本地未核实该进阶工程。 |
+| 27、28 | `Chapter 4 VFX/Files/Fire.blend`<br>`Chapter 4 VFX/Files/flame_deno.blend` | 第 27 节 03:01 标题栏为 `Fire.blend`，配套工程含 `Flame Driver` 与多组火焰对象。第 28 节 02:17 标题栏为 `flame_deno.blend`，配套工程有 Sphere、Empty 和内嵌的火苗贴图 `flame`。 |
+| 29、31 | `Chapter 4 VFX/Files/Cloud_fx.blend`<br>`Chapter 4 VFX/Cloud Generators/ProceduralCloudscapev0.2.blend`<br>`Chapter 4 VFX/Cloud Generators/Cloud Generators.docx` | 第 29 节 01:20 标题栏为 `Cloud_fx.blend`，配套工程含 `Cloud_anime` 与内嵌的 `cloud_texture.png`。生成器含 `ProceduralCloudscape_v0.2` 与 `Mist` 节点组。文档给出免费与付费云工具参考。第 31 节另以 Suzanne 转体积，后段在 `Village_road.blend` 加入雾。 |
+| 30 | `Chapter 4 VFX/Files/Grass.blend` | 03:39 和 08:00 标题栏为 `Grass.blend`，配套工程含 `Grass_1`、`Grass_2` 两组毛发和带碰撞的球体。第 41 节另有几何节点工程。 |
+| 24 | `Chapter 4 VFX/Files/Monkey'.blend` | 第 24 节 01:58 和 04:25 标题栏均有此文件名（含撇号）。配套工程含有 Solidify 和 Subdivision 的 Suzanne、线稿材质与内嵌 `tree_texture.psd`。片中另建了练习用的第二个头。 |
 | 34 | `Chapter 5 Grease Pencil/2 Brush/brushes4_3.blend`<br>`Chapter 5 Grease Pencil/2 Brush/brushes5_0_1.blend` | 两份均有 `GP_BRUSH_01` 等材质。第五章与第三章的同名文件大小、对象与材质清单不同，回查时保留所在章节。两份第五章笔刷的版本差异未验证。 |
 | 35 | `Chapter 5 Grease Pencil/3 GP_Animation/stikman.blend` | 含多个 GPencil 对象、笔画动作及相机动作。 |
 | 36、37 | `Chapter 5 Grease Pencil/4 GP_TO_MESH/GP_Mesh.blend` | 第 36 节 01:12、11:10 和第 37 节 01:10、26:40、44:40 的窗口标题均为 `GP_Mesh.blend`。配套工程含植物树干、花苞节点组和笔刷材质。第 37 节重新演示制作过程。两节录像与配套文件是否为同一保存版本仍待核实。 |
