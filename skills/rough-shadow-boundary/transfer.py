@@ -51,6 +51,17 @@ def inspect():
         raise ValueError("Select a mesh with a local single-user node material")
     if scene.render.engine != "BLENDER_EEVEE" or not scene.camera:
         raise ValueError("An Eevee scene with an active camera is required")
+    if scene.render.use_compositing:
+        groups = [scene.compositing_node_group]
+        seen = set()
+        while groups:
+            group = groups.pop()
+            if group is None or group in seen:
+                continue
+            seen.add(group)
+            if any(node.type == "OUTPUT_FILE" for node in group.nodes):
+                raise ValueError("This compositor has additional File Output targets. Use a scene without auxiliary file writes.")
+            groups.extend(node.node_tree for node in group.nodes if node.type == "GROUP")
     if bpy.data.libraries or bpy.utils.blend_paths(absolute=False, packed=False):
         raise ValueError("Make linked data local and pack external assets before using this transfer")
     if scene.render.image_settings.file_format != "PNG" or scene.render.image_settings.color_mode != "RGBA":
@@ -218,7 +229,9 @@ def apply():
         render("rough-wide.png")
         scene.render.filepath = "//rough-wide.png"
         bpy.ops.wm.save_as_mainfile(filepath=str(staging / 'Rock.blend'), copy=True, relative_remap=False)
-        record = {"source": values, "settings": plan, "destination": destination, "confirmations": confirmations,
+        record = {"method": "rough-shadow-boundary", "lessons": [25],
+                  "source_notes": ["https://github.com/XYBuilds/3d-to-2d/blob/064c0f10de6c6d02e19484940e8b287e67302f83/docs/lessons/25/README.md"],
+                  "source": values, "settings": plan, "destination": destination, "confirmations": confirmations,
                   "final_bright_stop": rounded(palette.color_ramp.elements[1].position),
                   "fixed_recipe": {"noise": "3D fBM, Normalize on, Lacunarity 2",
                                    "mix": "Linear Light, Clamp off",
