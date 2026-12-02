@@ -1,5 +1,7 @@
 # Blender Download and Setup
 
+B471 English original · `1.mp4` · 263.70 s · [Extraction receipt](run.json)
+
 Choose a Blender package for your computer, compare its requirements with your hardware, and set up the interface and optional pen-tablet controls so you can follow the course. The download and requirements examples document what the instructor saw at recording time.
 
 Original frame at 250.000 s.

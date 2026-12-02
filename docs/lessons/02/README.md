@@ -1,5 +1,7 @@
 # Blender Menus, Preferences, and Workspaces
 
+B471 English original · `2.mp4` · 217.36 s · [Extraction receipt](run.json)
+
 Use Blender’s top bar to manage project files, recover work, reuse data from other projects, manage external textures, configure undo and autosave, and find the workspace for each stage of a project.
 
 Original frame at 215.000 s.
