@@ -136,11 +136,28 @@ bpy.ops.wm.save_as_mainfile(filepath=bpy.data.filepath)
                 self.assertNotIn("ROCK-", result.stdout)
                 self.assertFalse((self.game / "unconfirmed").exists())
 
-    def test_png_interviews_the_effective_output_color_transform(self):
+    def load_png_project(self):
         self.package = ROOT / "skills/render-numbered-pngs"
         self.script = self.package / "export.py"
         self.blend = self.game / "moth.blend"
         shutil.copyfile(self.package / "examples/moth/moth.blend", self.blend)
+
+    def test_png_requires_exact_rows_and_discards_superseded_choices(self):
+        self.load_png_project()
+        state = self.inspect()
+        offer, rows = state["offer"], state["questions"]
+        self.say("assistant", "\n".join([offer, *rows[:-1], rows[-1] + "0"]))
+        self.say("user", "确认 P01-P04")
+        self.assertEqual(self.inspect()["accepted"], {})
+        self.say("assistant", "\n".join([offer, *rows]))
+        self.say("user", "确认 P01-P04")
+        self.assertEqual(len(self.inspect()["accepted"]), 4)
+        self.say("assistant", "\n".join(["PNG-123456789abcdef0", *rows]))
+        self.say("user", "确认 P10-P11")
+        self.assertEqual(self.inspect()["accepted"], {})
+
+    def test_png_interviews_the_effective_output_color_transform(self):
+        self.load_png_project()
         followed = self.inspect()
         self.assertIn('output_view_transform | "Standard" | scene color management', "\n".join(followed["questions"]))
         self.blender("--python-expr", """
