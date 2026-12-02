@@ -1,0 +1,41 @@
+{
+  "inputs": [
+    "scene.blend"
+  ],
+  "blender": "5.2.0 LTS",
+  "external_assets": [],
+  "matched_frames": [
+    {
+      "filename": "moth-0001.png",
+      "decoded_rgba_sha256": "aa4671567b9b96f8aa0ddf9fb0cde0a8f31134a8c42eab376ec84ce6ff544683"
+    },
+    {
+      "filename": "moth-0002.png",
+      "decoded_rgba_sha256": "1a37a87963609d74aa77373866d11f2e42234ed19f1bb8e3befe1a6557ec1ceb"
+    },
+    {
+      "filename": "moth-0003.png",
+      "decoded_rgba_sha256": "f1751fa25cea1613e04f1ccd3a999c4d831dc6cc19274ffc895cec71c172219c"
+    },
+    {
+      "filename": "moth-0004.png",
+      "decoded_rgba_sha256": "f3cbb3e121c49a62c1ffb359f4800721ccb75bfed12d0e126a21a062b9e7524c"
+    },
+    {
+      "filename": "moth-0005.png",
+      "decoded_rgba_sha256": "d0b9f742faefdffb811f66a7262a0af732d2c3223dd007d3add2c7af27f1e8ff"
+    },
+    {
+      "filename": "moth-0006.png",
+      "decoded_rgba_sha256": "2830032faa32d1dac462a30b1ca1dab11fb8577103b6316e0bc4e2c25d9376b1"
+    },
+    {
+      "filename": "moth-0007.png",
+      "decoded_rgba_sha256": "667f350cde85d63519c131d57b9e2f88f94855c2b98d46f5dec3570ee7f2a3a4"
+    },
+    {
+      "filename": "moth-0008.png",
+      "decoded_rgba_sha256": "9bda80c3210ba23b7a28f5e6c3fd4182705e5330d7b1448d9f1379b2f6f9625b"
+    }
+  ]
+}
