@@ -1,0 +1,325 @@
+{
+  "method": "render-numbered-pngs",
+  "lessons": [
+    44,
+    47
+  ],
+  "offer": "PNG-d21e8a4cf9350c5f",
+  "source": {
+    "source_sha256": "3d0287b5121b394ef0f1e8b5ae6747398fe6b84d1c4b9c90e108344f03910e57",
+    "cameras": [
+      "Sprite camera"
+    ],
+    "renderable_meshes": [
+      "Antenna",
+      "Antenna.001",
+      "Body",
+      "Collar",
+      "Eyespot",
+      "Eyespot rim",
+      "Eyespot rim.001",
+      "Eyespot.001",
+      "Forewing",
+      "Forewing.001",
+      "Hindwing",
+      "Hindwing.001"
+    ],
+    "view_transform": "Standard",
+    "look": "None",
+    "exposure": 0.0,
+    "gamma": 1.0,
+    "file_format": "PNG",
+    "existing_output": "//cutout\\moth-",
+    "blender": "5.2.0 LTS"
+  },
+  "settings": {
+    "blend": "moth.blend",
+    "scene": "Luna Moth",
+    "camera": "Sprite camera",
+    "engine": "CYCLES",
+    "frame_start": 1,
+    "frame_end": 8,
+    "frame_step": 1,
+    "width": 320,
+    "height": 240,
+    "scale_percent": 75,
+    "pixel_aspect_x": 1.0,
+    "pixel_aspect_y": 1.0,
+    "fps": 24,
+    "fps_base": 1.0,
+    "channels": "RGBA",
+    "transparent_film": true,
+    "bit_depth": 8,
+    "compression_percent": 15,
+    "prefix": "moth-",
+    "digits": 4,
+    "destination": "art/flight",
+    "products": "numbered PNGs + scene.blend + settings.json"
+  },
+  "blender_readback": {
+    "width": 320,
+    "height": 240,
+    "scale_percent": 75,
+    "pixel_aspect_x": 1.0,
+    "pixel_aspect_y": 1.0,
+    "fps": 24,
+    "fps_base": 1.0,
+    "channels": "RGBA",
+    "transparent_film": true,
+    "bit_depth": 8,
+    "compression_percent": 15,
+    "camera": "Sprite camera",
+    "engine": "CYCLES",
+    "frame_start": 1,
+    "frame_end": 8,
+    "frame_step": 1
+  },
+  "confirmations": [
+    {
+      "id": "P01",
+      "key": "blend",
+      "proposed": "moth.blend",
+      "source": "project",
+      "final": "moth.blend"
+    },
+    {
+      "id": "P02",
+      "key": "scene",
+      "proposed": "Luna Moth",
+      "source": "project",
+      "final": "Luna Moth"
+    },
+    {
+      "id": "P03",
+      "key": "camera",
+      "proposed": "Sprite camera",
+      "source": "project",
+      "final": "Sprite camera"
+    },
+    {
+      "id": "P04",
+      "key": "engine",
+      "proposed": "CYCLES",
+      "source": "project",
+      "final": "CYCLES"
+    },
+    {
+      "id": "P05",
+      "key": "frame_start",
+      "proposed": 1,
+      "source": "project",
+      "final": 1
+    },
+    {
+      "id": "P06",
+      "key": "frame_end",
+      "proposed": 8,
+      "source": "project",
+      "final": 8
+    },
+    {
+      "id": "P07",
+      "key": "frame_step",
+      "proposed": 1,
+      "source": "project",
+      "final": 1
+    },
+    {
+      "id": "P08",
+      "key": "width",
+      "proposed": 320,
+      "source": "project",
+      "final": 320
+    },
+    {
+      "id": "P09",
+      "key": "height",
+      "proposed": 240,
+      "source": "project",
+      "final": 240
+    },
+    {
+      "id": "P10",
+      "key": "scale_percent",
+      "proposed": 50,
+      "source": "project",
+      "final": 75
+    },
+    {
+      "id": "P11",
+      "key": "pixel_aspect_x",
+      "proposed": 1.0,
+      "source": "project",
+      "final": 1.0
+    },
+    {
+      "id": "P12",
+      "key": "pixel_aspect_y",
+      "proposed": 1.0,
+      "source": "project",
+      "final": 1.0
+    },
+    {
+      "id": "P13",
+      "key": "fps",
+      "proposed": 24,
+      "source": "user request",
+      "final": 24
+    },
+    {
+      "id": "P14",
+      "key": "fps_base",
+      "proposed": 1.0,
+      "source": "project",
+      "final": 1.0
+    },
+    {
+      "id": "P15",
+      "key": "channels",
+      "proposed": "RGBA",
+      "source": "user request",
+      "final": "RGBA"
+    },
+    {
+      "id": "P16",
+      "key": "transparent_film",
+      "proposed": true,
+      "source": "user request",
+      "final": true
+    },
+    {
+      "id": "P17",
+      "key": "bit_depth",
+      "proposed": 8,
+      "source": "project",
+      "final": 8
+    },
+    {
+      "id": "P18",
+      "key": "compression_percent",
+      "proposed": 15,
+      "source": "project",
+      "final": 15
+    },
+    {
+      "id": "P19",
+      "key": "prefix",
+      "proposed": "moth-",
+      "source": "derived from input filename",
+      "final": "moth-"
+    },
+    {
+      "id": "P20",
+      "key": "digits",
+      "proposed": 4,
+      "source": "verified koi and moth examples",
+      "final": 4
+    },
+    {
+      "id": "P21",
+      "key": "destination",
+      "proposed": null,
+      "source": "user must supply a new project-relative directory",
+      "final": "art/flight"
+    },
+    {
+      "id": "P22",
+      "key": "products",
+      "proposed": "numbered PNGs + scene.blend + settings.json",
+      "source": "method deliverables",
+      "final": "numbered PNGs + scene.blend + settings.json"
+    }
+  ],
+  "source_frame_rate": 24.0,
+  "sampled_playback_rate": 24.0,
+  "frames": [
+    {
+      "filename": "moth-0001.png",
+      "width": 240,
+      "height": 180,
+      "bits": 8,
+      "channels": "RGBA",
+      "alpha_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "filename": "moth-0002.png",
+      "width": 240,
+      "height": 180,
+      "bits": 8,
+      "channels": "RGBA",
+      "alpha_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "filename": "moth-0003.png",
+      "width": 240,
+      "height": 180,
+      "bits": 8,
+      "channels": "RGBA",
+      "alpha_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "filename": "moth-0004.png",
+      "width": 240,
+      "height": 180,
+      "bits": 8,
+      "channels": "RGBA",
+      "alpha_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "filename": "moth-0005.png",
+      "width": 240,
+      "height": 180,
+      "bits": 8,
+      "channels": "RGBA",
+      "alpha_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "filename": "moth-0006.png",
+      "width": 240,
+      "height": 180,
+      "bits": 8,
+      "channels": "RGBA",
+      "alpha_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "filename": "moth-0007.png",
+      "width": 240,
+      "height": 180,
+      "bits": 8,
+      "channels": "RGBA",
+      "alpha_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "filename": "moth-0008.png",
+      "width": 240,
+      "height": 180,
+      "bits": 8,
+      "channels": "RGBA",
+      "alpha_range": [
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

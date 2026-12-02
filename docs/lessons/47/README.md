@@ -4,6 +4,8 @@ Turn a numbered PNG sequence into an editable video in Blender, then use CapCut 
 
 **Source and handoff.** In B471 English original `47.mp4` at 00:16–00:38, the Video Sequencer takes numbered PNGs from a prepared render. [Lesson 44](../44/README.md) demonstrates generating that deliverable. Here the Blender project is set to 1920 × 1080 at 24 fps, with frames 1–400. The CapCut clip ends at 00:00:13:09. The source of that shorter edit and the identity of the precise lesson 44 pass remain unverified.
 
+**Verified sequence input.** The [Render numbered PNGs skill](../../../skills/render-numbered-pngs/README.md) supplies the kind of numbered frames imported at 00:16–00:38. Its [koi and moth sequences](../../../skills/render-numbered-pngs/examples/README.md) can be opened at 24 fps. Encoding and the portrait comparison below remain separate candidates.
+
 **Candidate 2D outputs.**
 
 - **Encode a numbered image sequence** (00:16–00:38). Select from the first PNG through the last as one strip, match the scene range to the strip, choose a destination and render the animation using FFmpeg Video. For a 400-frame strip at 24 fps, the expected duration is 16⅔ seconds. Open an independent export and check dimensions, frame count, frame rate, first and last poses and chronological order. The Blender container and codec are unreadable in this segment.

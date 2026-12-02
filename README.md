@@ -7,6 +7,7 @@ Use the [course index](docs/course-inventory.md) to find a B471 English original
 | Visual goal | Installable skill | Source and independent result |
 | --- | --- | --- |
 | Break up the light–shadow boundary on an opaque game rock, or widen its dark side at a fixed texture scale | [Rough shadow boundary](skills/rough-shadow-boundary/README.md) | [Lesson 25 graph and values](docs/lessons/25/README.md) · [Same-camera comparison and Chinese collaborator trial](docs/validation/rough-shadow-boundary/README.md) |
+| Export an animated camera shot as numbered PNGs with a baked or transparent background | [Render numbered PNGs](skills/render-numbered-pngs/README.md) | [Lesson 44 output settings](docs/lessons/44/README.md) · [Koi and moth sequences](skills/render-numbered-pngs/examples/README.md) · [Installed export trial](docs/validation/render-numbered-pngs/README.md) |
 
 ## Use a method in your project
 
