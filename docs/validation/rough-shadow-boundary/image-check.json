@@ -1,0 +1,25 @@
+{
+  "size": [
+    512,
+    384
+  ],
+  "opaque_pixels": 77917,
+  "same_alpha": true,
+  "classification": "Fully opaque, 8-bit green channel < 130",
+  "dark_pixels": [
+    37588,
+    44926,
+    53689
+  ],
+  "dark_percent": [
+    48.241,
+    57.659,
+    68.905
+  ],
+  "interior_boundary_edges": [
+    712,
+    2740,
+    3064
+  ],
+  "dark_pixels_that_became_light": 0
+}

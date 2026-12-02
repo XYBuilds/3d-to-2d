@@ -1,0 +1,9 @@
+# Rough shadow boundary for Blender
+
+Copy this entire directory into `.agents/skills/rough-shadow-boundary/` in the destination game project. Start the interactive Codex CLI (`codex`) in a fresh persistent session with that project as its working directory. Ask for a textured light–shadow boundary or a wider dark side while keeping the existing texture size. To request the method by name, use `$rough-shadow-boundary`. A Chinese request also works. [The skill](SKILL.md) asks for approval of the settings in the user's language.
+
+Use the interactive CLI from the game root for all replies. In trials, noninteractive `codex exec` sometimes implemented the request through its own Blender script, bypassing the interview. When using that client, explicitly reserve the parameter choices in the request. The adapter supports persistent Codex CLI UUIDv7 sessions with local rollout logs and assistant final-answer phases (tested with 0.172.0). It reads only the current session to identify the displayed offer and subsequent artist confirmations. If the session is ephemeral, unavailable or has a different format, inspection and manual study remain available. Use a persistent CLI session to execute the automated transfer. Keep the example and any local art in separate files.
+
+The package includes the [transfer method and local source notes](method.md) and [editable rock and comparison](examples/README.md). It needs a local installation of Blender with Eevee. The example was tested with Blender 5.2.0 LTS. All shader inputs are procedural and all resource links are relative. Copy `examples/GameRock.blend` into the project to try the method on a fresh asset.
+
+Run the read-only inspection and follow the confirmation questions in [the skill](SKILL.md). After confirming all settings, use [the execution instructions](execute.md).
