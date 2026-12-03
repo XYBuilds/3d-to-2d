@@ -4,7 +4,7 @@
 
 ## 按想改善的画面选课
 
-想先看效果再决定用哪种做法，可以直接打开[游戏视觉效果候选清单与预览](effect-candidates/README.md)。
+想按画面挑选效果，可以直接打开[第二版候选清单与预览](effect-candidates/preview-v2.md)，也可以对照[第一版清单与预览](effect-candidates/README.md)。
 
 | 项目里的视觉需求 | 先看哪段英语原片 | 可对照的练习或演示工程 |
 |---|---|---|
