@@ -30,11 +30,11 @@ description: 为游戏中的掉落奖励、史莱姆或弹性机关制作落地�
 
 1. 将移动、碰撞与形变分层。用独立的形变节点包住可见子树，保留原有动画、翻转和静止缩放。在物理根的局部空间记录接触支点 p；对同空间中任意可见点 x，变形后为 `p + A(x − p)`。A 在形变轴上乘 h，在与该轴垂直的各轴上乘 w。2D 取 `w = 1/h`，3D 取 `w = 1/√h`。例如 h=0.75 时，2D 宽约 1.33 倍，3D 两条横轴各约 1.15 倍。倍率都乘在静止姿势上。
 2. 用“平移至支点 → 将局部纵轴对齐形变轴 → 非均匀缩放 → 反向旋转并补回子节点偏移”的父子变换实现上式，令 h=1 时得到原来的姿势。斜面上用实际接触点和法线。用父级的逆变换把世界接触点换成本地坐标；移动平台上随原移动控制器更新物理根。变形不写入碰撞体或根节点轨迹。
-3. 以单个状态机驱动 h。首次接地立即压至确认值，按时间保持并恢复；起跳事件中断地面段，从当前 h 插值到拉伸峰再回 1。插值使用 `u=clamp(已用时间/段时长,0,1)`，平滑步进权重为 `u*u*(3−2*u)`；零时长直接取终值。同一物理步既接触又弹起时，记录两个事件，先显示一帧接触姿势，再播放拉伸；根运动仍采用游戏的真实起跳时刻。对象复用或停用时重置形变和计时器。
+3. 以单个状态机驱动 h。首次接地立即压至确认值，按时间保持并恢复；起跳事件中断地面段，从当前 h 插值到拉伸峰再回 1。插值使用 `u=clamp(已用时间/段时长,0,1)`，平滑步进权重为 `u*u*(3−2*u)`；零时长直接取终值。同一物理步既接触又弹起时，记录着地瞬间的支点、法线和视觉世界姿态，以及随后的起跳事件。显示接触帧时，以渲染时父节点世界变换的逆矩阵将记录的世界姿态换回局部，再围绕记录的接触点压扁。若平台会移动，记录平台局部接触姿态并在显示时换回世界空间。下一帧切入拉伸时先恢复形变层原有的局部变换，再跟随已弹起的父节点计算拉伸。物理根和碰撞体按控制器原定时刻弹起。对象复用或停用时重置形变和计时器。
 
-**Unity**　从 Graphics 和当前 Quality 设置确认使用 Built-in、URP（含 2D Renderer）或 HDRP；三者均可在 Transform 上实现。编辑指定实例或 Prefab：保留 Rigidbody、Collider、运动脚本的位置，在 SpriteRenderer 或模型外加上述变形层。在现有控制器的落地和起跳成功分支推送姿势事件；若刚体直接反弹，从物理接触读取地面点和法线（2D 可用 Collision2D.GetContact），按现有地面筛选规则识别首次接触，以沿法线分离的速度识别弹起。每个渲染帧按经过秒数更新独立节点 localScale，避开 Animator 已写入的属性。保存脚本和目标对象绑定。[Unity 接触点 API](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Collision2D.GetContact.html)
+**Unity**　从 Graphics 和当前 Quality 设置确认使用 Built-in、URP（含 2D Renderer）或 HDRP；三者均可在 Transform 上实现。编辑指定实例或 Prefab：保留 Rigidbody、Collider、运动脚本的位置，在 SpriteRenderer 或模型外加上述变形层。在现有控制器的落地和起跳成功分支推送姿势事件；若刚体直接反弹，从物理接触读取地面点和法线（2D 可用 Collision2D.GetContact），按现有地面筛选规则识别首次接触，以沿法线分离的速度识别弹起。每个渲染帧按经过秒数更新独立节点的局部变换，包括同一步反弹时接触帧的位置补偿，避开 Animator 已写入的属性。保存脚本和目标对象绑定。[Unity 接触点 API](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Collision2D.GetContact.html)
 
-**Godot**　读 project.godot 和目标场景，确认版本、2D／3D、渲染器（4.x 的 Compatibility、Mobile 或 Forward+）。用 Node2D／Node3D 承载形变，仅把 Sprite2D、网格或现有视觉根挂在其下。Godot 4 的 CharacterBody 在物理步调用 move_and_slide() 前后比较 is_on_floor()，由空中转为接地时取 get_floor_normal()，从地面滑动碰撞取接触点；成功跳跃由控制器发出独立信号。若项目用 3.x，沿用 KinematicBody2D／KinematicBody 的移动函数与现有接地逻辑，在移动更新后读取地面状态。将信号接至目标节点脚本，按状态更新时间和 scale，保存场景绑定。[Godot 接地与滑动碰撞 API](https://docs.godotengine.org/en/stable/classes/class_characterbody2d.html)
+**Godot**　读 project.godot 和目标场景，确认版本、2D／3D、渲染器（4.x 的 Compatibility、Mobile 或 Forward+）。用 Node2D／Node3D 承载形变，仅把 Sprite2D、网格或现有视觉根挂在其下。Godot 4 的 CharacterBody 在物理步调用 move_and_slide() 前后比较 is_on_floor()，由空中转为接地时取 get_floor_normal()，从地面滑动碰撞取接触点；成功跳跃由控制器发出独立信号。若项目用 3.x，沿用 KinematicBody2D／KinematicBody 的移动函数与现有接地逻辑，在移动更新后读取地面状态。将信号接至目标节点脚本，在渲染更新时按状态设置形变层的局部变换，同一步反弹时按记录的接触姿态补偿位置，保存场景绑定。[Godot 接地与滑动碰撞 API](https://docs.godotengine.org/en/stable/classes/class_characterbody2d.html)
 
 **其他引擎**　有碰撞或移动事件、局部变换和时钟时，用事件→计时状态→视觉子节点比例的链路。预制轨迹驱动的机关可用时间轴上的接触和离地标记启动相同姿势；只支持逐帧精灵时，按确认倍率制成原形、压扁、拉伸和恢复帧，每帧对齐同一底部像素，在对应事件切换序列。保存到指定项目的动画或对象资源。
 

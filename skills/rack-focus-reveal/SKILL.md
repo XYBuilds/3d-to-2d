@@ -39,7 +39,12 @@ description: 当使用者想在固定构图中把焦点从一个深度移到人�
 
 ### Godot
 
-Godot 4 的 Forward+、Mobile 在非透明背景的 3D 视口可用原生景深。在活动 Camera3D 上使用该镜头独享的 CameraAttributesPractical；如原资源带曝光设置，先复制并保留这些设置。启用 `dof_blur_near_enabled` 和 `dof_blur_far_enabled`，逐帧把 N、A 分别写入 `dof_blur_near_distance`、`dof_blur_far_distance`。将两侧 `*_transition` 设为已确认的正过渡距离（米），`dof_blur_amount` 写最大模糊量。用 AnimationPlayer 的镜头事件启动这段插值。Compatibility、透明视口或纯 2D 项目按可用缓冲/图层走下述路径。[Godot 相机景深属性](https://docs.godotengine.org/en/stable/classes/class_cameraattributespractical.html)
+Godot 4 的 Forward+、Mobile 在非透明背景的 3D 视口可用原生景深。先缓存活动 Camera3D.attributes 的原引用。为空时查该相机所在世界生效的 WorldEnvironment.camera_attributes，再按有效资源类型选择。
+
+- **CameraAttributesPhysical**。复制有效资源为镜头专用副本，沿用原焦距（mm）、近远裁剪面、光圈和曝光设置。相机自带物理属性时将副本绑定给同一相机。若原来继承世界属性，直接挂物理资源会额外覆盖该相机的视场、宽高适配和裁剪面。此时保留节点原有投影，通过 `RenderingServer.camera_set_camera_attributes(camera.get_camera_rid(), copy.get_rid())` 只为该相机绑定副本，并在播放期间持有副本。每帧将 F 换算为米写入 `frustum_focus_distance`。结束时恢复原引用，原先继承的路径用同一 RenderingServer 方法传入空 `RID()` 恢复继承。[Godot 物理相机参数](https://docs.godotengine.org/en/stable/classes/class_cameraattributesphysical.html) · [Godot RenderingServer](https://docs.godotengine.org/en/4.4/classes/class_renderingserver.html#class-renderingserver-method-camera-set-camera-attributes)
+- **CameraAttributesPractical 或未配置相机属性**。已有 Practical 时复制有效资源以沿用曝光等设置，两处都为空时新建 Practical，然后将镜头专用资源绑定到活动相机。启用 `dof_blur_near_enabled` 和 `dof_blur_far_enabled`，逐帧把 N、A 分别写入 `dof_blur_near_distance`、`dof_blur_far_distance`。将两侧 `*_transition` 设为已确认的正过渡距离（米），`dof_blur_amount` 写最大模糊量。结束时恢复原引用。[Godot 实用相机参数](https://docs.godotengine.org/en/stable/classes/class_cameraattributespractical.html)
+
+用 AnimationPlayer 的镜头事件启动所选插值，按已确认的结束条件恢复。Compatibility、透明视口或纯 2D 项目按可用缓冲或图层走下述路径。
 
 ### 其他引擎或渲染器
 
